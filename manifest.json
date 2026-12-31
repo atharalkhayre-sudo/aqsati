@@ -1,0 +1,21 @@
+{
+  "name": "نظام الأقساط الاحترافي المطور",
+  "short_name": "الأقساط",
+  "description": "فهرسة شاملة • بحث بالكود أو الاسم • يعمل أوفلاين 100%",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#0f172a",
+  "orientation": "any",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

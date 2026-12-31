@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
+<title>نظام الأقساط الاحترافي المطور | الفهرسة والبحث الشامل</title>
+<style>
+  :root {
+    --bg-main: #090d16;
+    --bg-card: #111827;
+    --bg-card-hover: #1a2335;
+    --bg-input: #0f172a;
+    --border: #1f2937;
+    --border-light: #334155;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent-cyan: #06b6d4;
+    --accent-teal: #14b8a6;
+    --accent-emerald: #10b981;
+    --accent-amber: #f59e0b;
+    --accent-rose: #f43f5e;
+    --accent-indigo: #6366f1;
+    --radius: 14px;
+    --shadow: 0 8px 24px rgba(0,0,0,0.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif; }
+  body {
+    background: var(--bg-main);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding-bottom: 84px;
+    line-height: 1.5;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    border-bottom: 1px solid var(--border-light);
+    padding: 14px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-icon {
+    width: 42px; height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: bold; color: #fff;
+    box-shadow: 0 0 15px rgba(6,182,212,0.4);
+  }
+  .brand h1 { font-size: 18px; font-weight: 800; color: #fff; }
+  .brand p { font-size: 11px; color: var(--accent-cyan); }
+  
+  .nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tab-btn {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border-light);
+    color: var(--text-muted);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
+  .tab-btn.active {
+    background: linear-gradient(135deg, var(--accent-cyan), var(--accent-teal));
+    color: #090d16;
+    border-color: transparent;
+    box-shadow: 0 0 12px rgba(20,184,166,0.4);
+  }
+
+  .container { max-width: 1360px; margin: 0 auto; padding: 20px 16px; }
+  .section { display: none; animation: fadeIn 0.25s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .kpi-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .kpi-card::before {
+    content: "";
+    position: absolute; top: 0; right: 0; width: 4px; height: 100%;
+    background: var(--accent-cyan);
+  }
+  .kpi-card.emerald::before { background: var(--accent-emerald); }
+  .kpi-card.amber::before { background: var(--accent-amber); }
+  .kpi-card.rose::before { background: var(--accent-rose); }
+  .kpi-card.indigo::before { background: var(--accent-indigo); }
+  .kpi-card.teal::before { background: var(--accent-teal); }
+  .kpi-label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+  .kpi-value { font-size: 22px; font-weight: 800; color: #fff; direction: ltr; text-align: right; }
+  .kpi-sub { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+  .edit-cap-btn {
+    background: rgba(6,182,212,0.15); color: var(--accent-cyan); border: 1px solid rgba(6,182,212,0.3);
+    border-radius: 6px; padding: 2px 8px; font-size: 11px; cursor: pointer;
+  }
+
+  .charts-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  @media (max-width: 900px) { .charts-grid { grid-template-columns: 1fr; } }
+  .panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .panel-title {
+    font-size: 15px; font-weight: 700; margin-bottom: 14px; color: #fff;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+
+  .bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 185px;
+    padding: 10px 4px 28px 4px;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .bar-col {
+    flex: 1;
+    min-width: 42px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    position: relative;
+  }
+  .bar-fill {
+    width: 100%;
+    max-width: 36px;
+    background: linear-gradient(180deg, var(--accent-cyan), var(--accent-indigo));
+    border-radius: 6px 6px 0 0;
+    transition: height 0.4s ease;
+  }
+  .bar-val { font-size: 9px; color: var(--accent-cyan); margin-bottom: 4px; font-weight: 700; }
+  .bar-lbl { font-size: 10px; color: var(--text-muted); margin-top: 6px; position: absolute; bottom: -24px; white-space: nowrap; }
+
+  .status-item { margin-bottom: 14px; }
+  .status-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+  .progress-bg { background: var(--bg-input); height: 10px; border-radius: 99px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 99px; transition: width 0.4s ease; }
+
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; justify-content: space-between;
+  }
+  input, select {
+    background: var(--bg-input);
+    border: 1px solid var(--border-light);
+    color: #fff;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    outline: none;
+    transition: border 0.2s;
+  }
+  input:focus, select:focus { border-color: var(--accent-cyan); }
+  .search-input { min-width: 240px; flex: 1; }
+  .btn {
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: none;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: transform 0.1s, opacity 0.2s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: linear-gradient(135deg, var(--accent-cyan), var(--accent-teal)); color: #090d16; }
+  .btn-emerald { background: var(--accent-emerald); color: #090d16; }
+  .btn-rose { background: rgba(244,63,94,0.2); color: var(--accent-rose); border: 1px solid rgba(244,63,94,0.4); }
+  .btn-secondary { background: rgba(255,255,255,0.08); color: #fff; border: 1px solid var(--border-light); }
+  .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+
+  .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 760px; }
+  th {
+    background: #0f172a;
+    color: var(--accent-cyan);
+    padding: 12px 10px;
+    text-align: center;
+    font-weight: 700;
+    border-bottom: 1px solid var(--border-light);
+    white-space: nowrap;
+  }
+  td {
+    padding: 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+    white-space: nowrap;
+  }
+  tr:hover td { background: var(--bg-card-hover); }
+  .text-right { text-align: right; }
+  .num { direction: ltr; font-variant-numeric: tabular-nums; }
+
+  .badge {
+    display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 700;
+  }
+  .badge-paid { background: rgba(16,185,129,0.2); color: var(--accent-emerald); border: 1px solid rgba(16,185,129,0.3); }
+  .badge-active { background: rgba(245,158,11,0.2); color: var(--accent-amber); border: 1px solid rgba(245,158,11,0.3); }
+  .badge-none { background: rgba(244,63,94,0.2); color: var(--accent-rose); border: 1px solid rgba(244,63,94,0.3); }
+
+  /* Search Card Specific */
+  .search-hero {
+    display: grid;
+    grid-template-columns: 180px 1fr auto;
+    gap: 12px;
+    background: #0f172a;
+    border: 1px solid var(--border-light);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 18px;
+    align-items: end;
+  }
+  @media (max-width: 700px) { .search-hero { grid-template-columns: 1fr; } }
+  .field-box { display: flex; flex-direction: column; gap: 6px; }
+  .field-box label { font-size: 12px; color: var(--accent-cyan); font-weight: 700; }
+
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(4px); z-index: 200; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--bg-card); border: 1px solid var(--border-light);
+    border-radius: 16px; width: 100%; max-width: 490px; padding: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6); max-height: 90vh; overflow-y: auto;
+  }
+  .modal h3 { margin-bottom: 14px; font-size: 16px; color: var(--accent-cyan); }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+  @media (max-width: 500px) { .form-grid { grid-template-columns: 1fr; } }
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-group label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+  .preview-box {
+    background: #0f172a; border: 1px dashed var(--accent-cyan); border-radius: 10px;
+    padding: 12px; margin-bottom: 14px; font-size: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+  }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+
+  .mobile-nav {
+    display: none;
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: #0f172a; border-top: 1px solid var(--border-light);
+    z-index: 150; justify-content: space-around; padding: 8px 4px;
+  }
+  @media (max-width: 768px) {
+    header .nav-tabs { display: none; }
+    .mobile-nav { display: flex; }
+    .brand h1 { font-size: 16px; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .kpi-value { font-size: 17px; }
+  }
+  .mob-btn {
+    background: none; border: none; color: var(--text-muted);
+    font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; padding: 4px 8px;
+  }
+  .mob-btn.active { color: var(--accent-cyan); font-weight: 700; }
+  .mob-btn span { font-size: 18px; }
+
+  #toast {
+    position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
+    background: var(--accent-emerald); color: #090d16; padding: 10px 20px;
+    border-radius: 99px; font-weight: 700; font-size: 13px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4); opacity: 0; pointer-events: none;
+    transition: opacity 0.3s; z-index: 300;
+  }
+  #toast.show { opacity: 1; }
+
+  /* PWA Install Banner & Responsive Mobile/Tablet Enhancements */
+  #pwa-install-btn {
+    display: none;
+    background: linear-gradient(135deg, var(--accent-emerald), var(--accent-teal));
+    color: #090d16;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(16,185,129,0.35);
+    white-space: nowrap;
+  }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  /* Safe area for notched phones & tablets */
+  header {
+    padding-top: max(14px, env(safe-area-inset-top));
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+  .mobile-nav {
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+    padding-left: max(4px, env(safe-area-inset-left));
+    padding-right: max(4px, env(safe-area-inset-right));
+  }
+  /* Tablet Portrait & Landscape (600px - 1024px) */
+  @media (min-width: 600px) and (max-width: 1024px) {
+    .container { padding: 16px 14px; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .kpi-value { font-size: 20px; }
+    .charts-grid { grid-template-columns: 1fr; }
+    .search-hero { grid-template-columns: 160px 1fr; }
+    .tab-btn { padding: 7px 11px; font-size: 12px; }
+    table { font-size: 12.5px; }
+  }
+  /* Mobile Phones (< 768px) */
+  @media (max-width: 768px) {
+    body { padding-bottom: 88px; }
+    .container { padding: 12px 10px; }
+    .panel { padding: 14px 12px; border-radius: 12px; }
+    .panel-title { font-size: 14px; }
+    .toolbar { gap: 8px; }
+    .search-input { min-width: 100%; }
+    .btn { padding: 9px 12px; font-size: 12px; }
+    .modal { padding: 16px; border-radius: 14px; }
+    .kpi-card { padding: 13px 14px; }
+    .kpi-value { font-size: 17px; }
+    #pwa-install-btn { padding: 6px 10px; font-size: 11px; }
+  }
+  @media (max-width: 420px) {
+    .kpi-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .kpi-label { font-size: 11px; }
+    .kpi-value { font-size: 15px; }
+    .kpi-sub { font-size: 10px; }
+    .mob-btn { font-size: 10px; padding: 4px 4px; }
+    .mob-btn span { font-size: 17px; }
+  }
+
+  /* === شاشة دخول الأدمن === */
+  #admin-lock-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: radial-gradient(circle at top, #1e1b4b 0%, #090d16 65%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  #admin-lock-screen.hidden { display: none; }
+  .login-card {
+    background: rgba(17, 24, 39, 0.96);
+    border: 1px solid var(--border-light);
+    border-radius: 20px;
+    width: 100%;
+    max-width: 400px;
+    padding: 28px 24px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    text-align: center;
+  }
+  .login-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 14px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    box-shadow: 0 0 24px rgba(6, 182, 212, 0.45);
+  }
+  .login-card h2 {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    color: #fff;
+  }
+  .login-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+  .login-field {
+    text-align: right;
+    margin-bottom: 14px;
+  }
+  .login-field label {
+    display: block;
+    font-size: 12px;
+    color: var(--accent-cyan);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .pass-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .pass-wrap input {
+    width: 100%;
+    padding: 12px 42px 12px 14px;
+    font-size: 15px;
+    border-radius: 12px;
+    background: #0f172a;
+    border: 1px solid var(--border-light);
+    color: #fff;
+  }
+  .pass-toggle {
+    position: absolute;
+    left: 10px;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 18px;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .login-remember {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    cursor: pointer;
+  }
+  .login-remember input { width: 16px; height: 16px; accent-color: var(--accent-cyan); }
+  .login-error {
+    display: none;
+    background: rgba(244, 63, 94, 0.15);
+    border: 1px solid rgba(244, 63, 94, 0.4);
+    color: #fda4af;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 12px;
+    margin-bottom: 14px;
+  }
+  .login-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 12px;
+    font-size: 15px;
+    border-radius: 12px;
+  }
+  .login-hint {
+    margin-top: 14px;
+    font-size: 11px;
+    color: var(--text-muted);
+    opacity: 0.85;
+  }
+  .logout-btn {
+    background: rgba(244, 63, 94, 0.15);
+    color: #fda4af;
+    border: 1px solid rgba(244, 63, 94, 0.35);
+    border-radius: 10px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .logout-btn:hover { background: rgba(244, 63, 94, 0.25); color: #fff; }
+</style>
+</head>
+<body>
+
+<!-- شاشة تسجيل دخول الأدمن -->
+<div id="admin-lock-screen">
+  <div class="login-card">
+    <div class="login-icon">🔐</div>
+    <h2>دخول الإدارة (الأدمن)</h2>
+    <p>نظام الأقساط الاحترافي المطور</p>
+    <div id="login-error" class="login-error">كلمة المرور غير صحيحة، يرجى المحاولة مرة أخرى</div>
+    <form onsubmit="handleAdminLogin(event)">
+      <div class="login-field">
+        <label>كلمة مرور الأدمن</label>
+        <div class="pass-wrap">
+          <input type="password" id="admin-pass-input" placeholder="أدخل كلمة المرور..." autocomplete="current-password" required>
+          <button type="button" class="pass-toggle" onclick="togglePassVisibility()" title="إظهار / إخفاء">👁️</button>
+        </div>
+      </div>
+      <label class="login-remember">
+        <input type="checkbox" id="admin-remember">
+        <span>تذكر تسجيل الدخول على هذا الجهاز</span>
+      </label>
+      <button type="submit" class="btn btn-primary login-btn">🚀 دخول إلى النظام</button>
+    </form>
+    <div class="login-hint">كلمة المرور الافتراضية لأول مرة: <strong style="color:var(--accent-cyan)">1234</strong><br>يمكنك تغييرها لاحقاً من تبويب «النسخ الاحتياطي»</div>
+  </div>
+</div>
+
+
+<header>
+  <div class="brand">
+    <div class="brand-icon">ج</div>
+    <div>
+      <h1>نظام الأقساط الاحترافي المطور</h1>
+      <p>فهرسة شاملة • بحث بالكود أو الاسم • يعمل أوفلاين 100%</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <button id="pwa-install-btn" onclick="installPWA()">📲 تثبيت التطبيق</button>
+    <button class="logout-btn" onclick="adminLogout()" title="قفل النظام وتسجيل الخروج">🔒 خروج</button>
+    <div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('dash')">📊 لوحة التحكم</button>
+    <button class="tab-btn" onclick="switchTab('search')">🔎 بطاقة العميل</button>
+    <button class="tab-btn" onclick="switchTab('customers')">👥 العملاء والمبيعات</button>
+    <button class="tab-btn" onclick="switchTab('payments')">💰 سجل التحصيل</button>
+    <button class="tab-btn" onclick="switchTab('backup')">⚙️ النسخ الاحتياطي</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- TAB 1: DASHBOARD -->
+  <section id="sec-dash" class="section active">
+    <div class="kpi-grid">
+      <div class="kpi-card indigo">
+        <div class="kpi-label">
+          <span>رأس المال الأساسي</span>
+          <button class="edit-cap-btn" onclick="editCapital()">تعديل</button>
+        </div>
+        <div class="kpi-value" id="kpi-capital">0 ج.م</div>
+        <div class="kpi-sub">رأس المال الثابت المحدد</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label"><span>إجمالي المشتريات / الممول</span></div>
+        <div class="kpi-value" id="kpi-buy">0 ج.م</div>
+        <div class="kpi-sub" id="kpi-fin-sub">الممول: 0 ج.م | المقدم: 0 ج.م</div>
+      </div>
+      <div class="kpi-card teal">
+        <div class="kpi-label"><span>رأس المال المسترد (تناسبي)</span></div>
+        <div class="kpi-value" id="kpi-recovered-cap" style="color:var(--accent-teal)">0 ج.م</div>
+        <div class="kpi-sub" id="kpi-recovered-sub">جزء رأس المال داخل المحصل</div>
+      </div>
+      <div class="kpi-card emerald">
+        <div class="kpi-label"><span>صافي الأرباح المحققة (تناسبي)</span></div>
+        <div class="kpi-value" id="kpi-realized-profit" style="color:var(--accent-emerald)">0 ج.م</div>
+        <div class="kpi-sub" id="kpi-profit-sub">من إجمالي أرباح متوقعة: 0 ج.م</div>
+      </div>
+      <div class="kpi-card amber">
+        <div class="kpi-label"><span>إجمالي قيمة العقود</span></div>
+        <div class="kpi-value" id="kpi-contracts">0 ج.م</div>
+        <div class="kpi-sub" id="kpi-avg-pct">متوسط نسبة الربح: 0%</div>
+      </div>
+      <div class="kpi-card emerald">
+        <div class="kpi-label"><span>إجمالي الأقساط المحصلة</span></div>
+        <div class="kpi-value" id="kpi-collected" style="color:var(--accent-emerald)">0 ج.م</div>
+        <div class="kpi-sub" id="kpi-pay-count">0 دفعة مسجلة</div>
+      </div>
+      <div class="kpi-card rose">
+        <div class="kpi-label"><span>المتبقي لدى العملاء</span></div>
+        <div class="kpi-value" id="kpi-remaining" style="color:var(--accent-rose)">0 ج.م</div>
+        <div class="kpi-sub" id="kpi-col-rate">نسبة التحصيل: 0%</div>
+      </div>
+      <div class="kpi-card indigo">
+        <div class="kpi-label"><span>السيولة النقدية (مقدم + محصل)</span></div>
+        <div class="kpi-value" id="kpi-cash-in">0 ج.م</div>
+        <div class="kpi-sub" id="kpi-count">0 عقد / عميل</div>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="panel">
+        <div class="panel-title">📈 التحصيل الشهري (تلقائي من سجل التحصيل)</div>
+        <div class="bar-chart" id="monthly-chart"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">🎯 توزيع حالات سداد العملاء</div>
+        <div id="status-breakdown"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: SEARCH & CUSTOMER CARD -->
+  <section id="sec-search" class="section">
+    <div class="panel">
+      <div class="panel-title">
+        <span>🔎 البحث الشامل وبطاقة العميل المفهرسة</span>
+        <span style="font-size:12px; color:var(--text-muted)">ابحث بكود العقد أو اختر/اكتب اسم العميل لرؤية كل عقوده وأقساطه</span>
+      </div>
+      <div class="search-hero">
+        <div class="field-box">
+          <label>بحث بالكود (أولوية)</label>
+          <input type="number" id="sc-code" placeholder="مثال: 1" oninput="renderSearchCard()">
+        </div>
+        <div class="field-box">
+          <label>أو البحث بالاسم (يعرض كل العقود)</label>
+          <input type="text" id="sc-name" list="customer-names-list" placeholder="اكتب أو اختر اسم العميل..." oninput="onSearchNameInput()">
+          <datalist id="customer-names-list"></datalist>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-secondary" onclick="clearSearchCard()">مسح</button>
+          <button class="btn btn-primary" onclick="renderSearchCard()">عرض البطاقة</button>
+        </div>
+      </div>
+
+      <div id="sc-empty" style="text-align:center; padding:32px; color:var(--text-muted);">
+        أدخل <strong>كود العميل</strong> أو <strong>اسم العميل</strong> في الأعلى لعرض الملخص المالي وكافة العقود وسجل الدفعات المسددة والمتبقية.
+      </div>
+
+      <div id="sc-result" style="display:none;">
+        <div class="kpi-grid" style="margin-bottom:18px;">
+          <div class="kpi-card">
+            <div class="kpi-label"><span>عدد العقود</span></div>
+            <div class="kpi-value" id="sc-kpi-contracts">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>إجمالي المشتريات</span></div>
+            <div class="kpi-value" id="sc-kpi-buy">0 ج.م</div>
+          </div>
+          <div class="kpi-card indigo">
+            <div class="kpi-label"><span>إجمالي المطلوب للتقسيط</span></div>
+            <div class="kpi-value" id="sc-kpi-total">0 ج.م</div>
+          </div>
+          <div class="kpi-card emerald">
+            <div class="kpi-label"><span>إجمالي المدفوع (المحصل)</span></div>
+            <div class="kpi-value" id="sc-kpi-paid" style="color:var(--accent-emerald)">0 ج.م</div>
+          </div>
+          <div class="kpi-card rose">
+            <div class="kpi-label"><span>إجمالي المبلغ المتبقي</span></div>
+            <div class="kpi-value" id="sc-kpi-rem" style="color:var(--accent-rose)">0 ج.م</div>
+          </div>
+          <div class="kpi-card amber">
+            <div class="kpi-label"><span>الدفعات (مدفوع / متبقي)</span></div>
+            <div class="kpi-value" id="sc-kpi-counts">0 / 0</div>
+          </div>
+        </div>
+
+        <div class="panel-title">📦 أولاً: عقود وأصناف العميل</div>
+        <div class="table-wrap" style="margin-bottom:20px;">
+          <table>
+            <thead>
+              <tr>
+                <th>الكود</th>
+                <th class="text-right">الاسم</th>
+                <th class="text-right">الصنف</th>
+                <th>المشتريات</th>
+                <th>المقدم</th>
+                <th>إجمالي الأقساط</th>
+                <th>الشهور</th>
+                <th>القسط الشهري</th>
+                <th>دفعات مدفوعة</th>
+                <th>أقساط متبقية</th>
+                <th>المدفوع</th>
+                <th>المتبقي</th>
+                <th>الحالة</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="sc-contracts-body"></tbody>
+          </table>
+        </div>
+
+        <div class="panel-title">💳 ثانياً: سجل جميع الدفعات والأقساط المسددة</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>رقم الحركة</th>
+                <th>كود العقد</th>
+                <th class="text-right">الصنف</th>
+                <th>تاريخ الدفع</th>
+                <th>المبلغ المحصل</th>
+                <th class="text-right">ملاحظات</th>
+              </tr>
+            </thead>
+            <tbody id="sc-payments-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: CUSTOMERS -->
+  <section id="sec-customers" class="section">
+    <div class="panel">
+      <div class="toolbar">
+        <input type="text" id="cust-search" class="search-input" placeholder="🔍 ابحث بالكود أو اسم العميل أو الصنف..." oninput="renderCustomers()">
+        <select id="cust-filter" onchange="renderCustomers()">
+          <option value="all">كل الحالات</option>
+          <option value="paid">🟢 خالص</option>
+          <option value="active">🟡 جاري السداد</option>
+          <option value="none">🔴 لم يسدد بعد</option>
+        </select>
+        <button class="btn btn-emerald" onclick="exportExcel()">📊 حفظ Excel</button>
+        <button class="btn btn-primary" onclick="openCustomerModal()">➕ إضافة عميل جديد</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th class="text-right">اسم العميل</th>
+              <th class="text-right">الصنف</th>
+              <th>المشتريات</th>
+              <th>المقدم</th>
+              <th>الممول</th>
+              <th>الربح %</th>
+              <th>قيمة الربح</th>
+              <th>إجمالي الأقساط</th>
+              <th>الشهور</th>
+              <th>القسط الشهري</th>
+              <th>دفعات</th>
+              <th>متبقي (عدد)</th>
+              <th>المحصل</th>
+              <th>المتبقي</th>
+              <th>الحالة</th>
+              <th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="cust-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: PAYMENTS -->
+  <section id="sec-payments" class="section">
+    <div class="panel">
+      <div class="toolbar">
+        <input type="text" id="pay-search" class="search-input" placeholder="🔍 ابحث بكود العميل أو الاسم أو التاريخ أو ملاحظة..." oninput="renderPayments()">
+        <button class="btn btn-emerald" onclick="openPaymentModal()">💵 تسجيل دفعة جديدة</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>كود العميل</th>
+              <th class="text-right">اسم العميل</th>
+              <th class="text-right">الصنف</th>
+              <th>تاريخ الدفع</th>
+              <th>المبلغ المحصل</th>
+              <th class="text-right">ملاحظات</th>
+              <th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="pay-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: BACKUP & DATA -->
+  <section id="sec-backup" class="section">
+    <div class="panel">
+      <div class="panel-title">⚙️ إدارة البيانات والنسخ الاحتياطي (أوفلاين)</div>
+      <p style="color:var(--text-muted); font-size:13px; margin-bottom:16px;">
+        يتم حفظ جميع تعديلاتك تلقائياً داخل ذاكرة المتصفح (LocalStorage) على هذا الجهاز بدون إنترنت. يمكنك الآن <strong>استيراد ملف Excel (.xls) أو CSV</strong> سواء كان يحتوي على عملاء جدد أو أقساط تم تحصيلها، وسيقوم النظام بدمج البيانات تلقائياً وتجنب التكرار.
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <button class="btn btn-emerald" onclick="exportExcel()">📊 تصدير وحفظ إلى ملف Excel (.xls)</button>
+        <label class="btn btn-emerald" style="cursor:pointer; background: linear-gradient(135deg, #059669, #10b981); color: #090d16;">
+          📥 استيراد من ملف Excel (.xls / .csv)
+          <input type="file" accept=".xls,.xml,.csv" style="display:none" onchange="importExcelFile(event)">
+        </label>
+        <button class="btn btn-primary" onclick="exportCSV('customers')">📄 تصدير العملاء (CSV)</button>
+        <button class="btn btn-primary" onclick="exportCSV('payments')">📄 تصدير التحصيل (CSV)</button>
+        <button class="btn btn-secondary" onclick="exportJSON()">⬇️ تصدير نسخة احتياطية (JSON)</button>
+        <label class="btn btn-secondary" style="cursor:pointer;">
+          ⬆️ استيراد نسخة احتياطية (JSON)
+          <input type="file" accept=".json" style="display:none" onchange="importJSON(event)">
+        </label>
+        <button class="btn btn-rose" onclick="resetToOriginal()">🔄 استعادة بيانات الإكسل الأصلية</button>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:16px;">
+      <div class="panel-title">🔐 إعدادات الأمان وكلمة مرور الأدمن</div>
+      <p style="color:var(--text-muted); font-size:13px; margin-bottom:14px;">
+        غيّر كلمة مرور الدخول الخاصة بالأدمن لحماية بياناتك المالية على هذا الجهاز.
+      </p>
+      <div class="form-grid" style="max-width:520px;">
+        <div class="form-group full">
+          <label>كلمة المرور الحالية</label>
+          <input type="password" id="old-admin-pass" placeholder="أدخل كلمة المرور الحالية">
+        </div>
+        <div class="form-group">
+          <label>كلمة المرور الجديدة</label>
+          <input type="password" id="new-admin-pass" placeholder="4 أحرف أو أرقام على الأقل">
+        </div>
+        <div class="form-group">
+          <label>تأكيد كلمة المرور الجديدة</label>
+          <input type="password" id="confirm-admin-pass" placeholder="أعد كتابة كلمة المرور">
+        </div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <button class="btn btn-primary" onclick="changeAdminPassword()">💾 تحديث كلمة المرور</button>
+        <button class="btn btn-rose" onclick="adminLogout()">🔒 قفل النظام الآن</button>
+
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="mobile-nav">
+  <button class="mob-btn active" onclick="switchTab('dash')"><span>📊</span>الداشبورد</button>
+  <button class="mob-btn" onclick="switchTab('search')"><span>🔎</span>البطاقة</button>
+  <button class="mob-btn" onclick="switchTab('customers')"><span>👥</span>العملاء</button>
+  <button class="mob-btn" onclick="switchTab('payments')"><span>💰</span>التحصيل</button>
+  <button class="mob-btn" onclick="switchTab('backup')"><span>⚙️</span>البيانات</button>
+</nav>
+
+<!-- Customer Modal -->
+<div class="modal-backdrop" id="cust-modal">
+  <div class="modal">
+    <h3 id="cust-modal-title">إضافة عميل جديد</h3>
+    <input type="hidden" id="c-id">
+    <div class="form-grid">
+      <div class="form-group full">
+        <label>اسم العميل *</label>
+        <input type="text" id="c-name" placeholder="مثال: أحمد محمد">
+      </div>
+      <div class="form-group full">
+        <label>البيان / الصنف</label>
+        <input type="text" id="c-item" placeholder="مثال: مفروشات / شاشة">
+      </div>
+      <div class="form-group">
+        <label>قيمة المشتريات (ج.م) *</label>
+        <input type="number" id="c-buy" value="0" oninput="updatePreview()">
+      </div>
+      <div class="form-group">
+        <label>المقدم (ج.م)</label>
+        <input type="number" id="c-down" value="0" oninput="updatePreview()">
+      </div>
+      <div class="form-group">
+        <label>نسبة الربح (%)</label>
+        <input type="number" id="c-pct" value="50" oninput="updatePreview()">
+      </div>
+      <div class="form-group">
+        <label>عدد الشهور *</label>
+        <input type="number" id="c-months" value="10" oninput="updatePreview()">
+      </div>
+      <div class="form-group full">
+        <label>تاريخ أول قسط (اختياري)</label>
+        <input type="date" id="c-date">
+      </div>
+    </div>
+    <div class="preview-box">
+      <div>الممول: <strong id="pv-fin" style="color:var(--accent-cyan)">0</strong></div>
+      <div>الربح: <strong id="pv-prof" style="color:var(--accent-emerald)">0</strong></div>
+      <div>إجمالي الأقساط: <strong id="pv-tot" style="color:#fff">0</strong></div>
+      <div>القسط الشهري: <strong id="pv-inst" style="color:var(--accent-amber)">0</strong></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeModal('cust-modal')">إلغاء</button>
+      <button class="btn btn-primary" onclick="saveCustomer()">💾 حفظ العميل</button>
+    </div>
+  </div>
+</div>
+
+<!-- Payment Modal -->
+<div class="modal-backdrop" id="pay-modal">
+  <div class="modal">
+    <h3>💵 تسجيل دفعة جديدة</h3>
+    <div class="form-grid">
+      <div class="form-group full">
+        <label>اختر العميل *</label>
+        <select id="p-cust"></select>
+      </div>
+      <div class="form-group">
+        <label>تاريخ الدفع *</label>
+        <input type="date" id="p-date">
+      </div>
+      <div class="form-group">
+        <label>المبلغ المحصل (ج.م) *</label>
+        <input type="number" id="p-amount" placeholder="0">
+      </div>
+      <div class="form-group full">
+        <label>ملاحظات (اختياري)</label>
+        <input type="text" id="p-note" placeholder="مثال: دفعة نقدية / فودافون كاش">
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeModal('pay-modal')">إلغاء</button>
+      <button class="btn btn-emerald" onclick="savePayment()">💾 حفظ الدفعة</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast">تم الحفظ بنجاح</div>
+
+<script>
+const STORAGE_KEY = 'aqsat_pro_indexed_v2';
+const SEED_CAPITAL = 200000.0;
+const SEED_CUSTOMERS = [{"id": 1, "name": "حمات ميرنا", "item": "طقم ملايه", "buy": 1400.0, "down": 200.0, "pct": 0.5, "months": 9, "firstDate": ""}, {"id": 2, "name": "حمات ميرنا", "item": "شفاط فريش", "buy": 750.0, "down": 100.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 3, "name": "أيه تبع ميرنا", "item": "مفروشات", "buy": 1800.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 4, "name": "أيه تبع ميرنا", "item": "مفروشات", "buy": 2200.0, "down": 0.0, "pct": 0.5, "months": 8, "firstDate": ""}, {"id": 5, "name": "ميرنا", "item": "شياله+سجادة", "buy": 1650.0, "down": 0.0, "pct": 0.5, "months": 11, "firstDate": ""}, {"id": 6, "name": "ميرنا", "item": "مفروشات", "buy": 980.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 7, "name": "شيماء تبع ميرنا", "item": "2/حافظه", "buy": 1700.0, "down": 100.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 8, "name": "هاله صحبتى", "item": "مفروشات", "buy": 3400.0, "down": 700.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 9, "name": "ماما", "item": "مفروشات", "buy": 930.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 10, "name": "ماما", "item": "حافظه", "buy": 1800.0, "down": 0.0, "pct": 0.45, "months": 12, "firstDate": ""}, {"id": 11, "name": "ماما", "item": "عصارة", "buy": 800.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 12, "name": "احمد راضى", "item": "هونر", "buy": 6300.0, "down": 0.0, "pct": 0.35, "months": 12, "firstDate": ""}, {"id": 13, "name": "صاحب خالو", "item": "كنكه قهوة", "buy": 200.0, "down": 0.0, "pct": 0.5, "months": 6, "firstDate": ""}, {"id": 14, "name": "هدير مدرسه", "item": "2/حافظه", "buy": 530.0, "down": 0.0, "pct": 0.5, "months": 5, "firstDate": ""}, {"id": 15, "name": "هدير مدرسه", "item": "دفايه", "buy": 1000.0, "down": 0.0, "pct": 0.5, "months": 5, "firstDate": ""}, {"id": 16, "name": "مدير مدرسه", "item": "مفروشات", "buy": 1500.0, "down": 0.0, "pct": 0.47, "months": 6, "firstDate": ""}, {"id": 17, "name": "ياسمين مدرسه", "item": "دفايه", "buy": 2060.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 18, "name": "ياسمين مدرسه", "item": "كوفرته", "buy": 1060.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 19, "name": "امل", "item": "مفروشات", "buy": 1460.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 20, "name": "امل", "item": "هندبلاندر", "buy": 1950.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 21, "name": "امل", "item": "منشر", "buy": 960.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 22, "name": "امل", "item": "راديو", "buy": 300.0, "down": 0.0, "pct": 0.5, "months": 9, "firstDate": ""}, {"id": 23, "name": "امل", "item": "دراجه", "buy": 4750.0, "down": 0.0, "pct": 0.4, "months": 13, "firstDate": ""}, {"id": 24, "name": "امل", "item": "شفاط فريش", "buy": 3200.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 25, "name": "طه", "item": "مفروشات", "buy": 2250.0, "down": 0.0, "pct": 0.5, "months": 7, "firstDate": ""}, {"id": 26, "name": "رباب", "item": "مفروشات", "buy": 1000.0, "down": 0.0, "pct": 0.5, "months": 6, "firstDate": ""}, {"id": 27, "name": "صاحب خالو", "item": "حافظة", "buy": 950.0, "down": 0.0, "pct": 0.5, "months": 5, "firstDate": ""}, {"id": 28, "name": "رحمة", "item": "دفاية", "buy": 360.0, "down": 0.0, "pct": 0.5, "months": 6, "firstDate": ""}, {"id": 29, "name": "رحمة", "item": "جهاز بخار", "buy": 1540.0, "down": 0.0, "pct": 0.3, "months": 10, "firstDate": ""}, {"id": 30, "name": "ابله ايمان", "item": "كوفرته", "buy": 750.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 31, "name": "ياسمين ال15", "item": "بطانيه", "buy": 1434.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 32, "name": "ياسمين ال15", "item": "كبه تاتش", "buy": 1470.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 33, "name": "ياسمين ال15", "item": "مفروشات", "buy": 680.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 34, "name": "صاحبه حماتى", "item": "كبه سوكانى", "buy": 600.0, "down": 0.0, "pct": 0.5, "months": 9, "firstDate": ""}, {"id": 35, "name": "صاحبة مريم", "item": "16", "buy": 10460.0, "down": 2000.0, "pct": 0.3, "months": 10, "firstDate": ""}, {"id": 36, "name": "محمد زوج امل", "item": "16", "buy": 9860.0, "down": 2000.0, "pct": 0.4, "months": 11, "firstDate": ""}, {"id": 37, "name": "اسامه رمضان", "item": "فون", "buy": 5600.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 38, "name": "ام تقى", "item": "كبة بيور", "buy": 1400.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 39, "name": "ام اسلام", "item": "ستارة بلكونة", "buy": 200.0, "down": 0.0, "pct": 0.5, "months": 6, "firstDate": ""}, {"id": 40, "name": "مرات محمد مها", "item": "مفروشات", "buy": 2200.0, "down": 0.0, "pct": 0.52, "months": 10, "firstDate": ""}, {"id": 41, "name": "مرات محمد مها", "item": "مفرش", "buy": 200.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 42, "name": "هبه عصام", "item": "هندبلاندر ميكر", "buy": 2000.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 43, "name": "هبه عصام", "item": "سخان ارستون", "buy": 3900.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 44, "name": "هبه عصام", "item": "كاتيل مينتا", "buy": 960.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 45, "name": "هبه عصام", "item": "شرشوبه", "buy": 700.0, "down": 0.0, "pct": 0.5, "months": 7, "firstDate": ""}, {"id": 46, "name": "صبرين ميبكو", "item": "ديب فريزر", "buy": 8000.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 47, "name": "مروة", "item": "اداوات منزلية", "buy": 5200.0, "down": 0.0, "pct": 0.4, "months": 13, "firstDate": ""}, {"id": 48, "name": "سمر ميرنا", "item": "6 ستاير", "buy": 1680.0, "down": 0.0, "pct": 0.5, "months": 11, "firstDate": ""}, {"id": 49, "name": "اخت ابلة ايمان", "item": "مفروشات", "buy": 4050.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 50, "name": "زينب", "item": "مفروشات", "buy": 4400.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 51, "name": "ام طة", "item": "بوتجاز+ انبوبة", "buy": 2730.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 52, "name": "ام طة", "item": "2 ستارة", "buy": 460.0, "down": 0.0, "pct": 0.5, "months": 7, "firstDate": ""}, {"id": 53, "name": "ام محمد ميبكو", "item": "بوتجاز", "buy": 6400.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 54, "name": "اميرة حماتى", "item": "كوتش", "buy": 3400.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 55, "name": "شيماء ميبكو", "item": "مفروشات", "buy": 400.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 56, "name": "شيماء ميبكو", "item": "بوتجاز ينفرسال", "buy": 16000.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 57, "name": "ام كريم ميبكو", "item": "غسالة", "buy": 22400.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 58, "name": "حماتى", "item": "كبة تاتش", "buy": 1200.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 59, "name": "ام كريم ميبكو", "item": "مفروشات", "buy": 1600.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 60, "name": "ايمان صاحبة ميرنا", "item": "مفروشات", "buy": 3500.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 61, "name": "ام رحمة مبيكو", "item": "فون", "buy": 6000.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 62, "name": "ندى معاذ", "item": "مفروشات", "buy": 730.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 63, "name": "صبرين", "item": "خلاط", "buy": 1360.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 64, "name": "ميس صباح", "item": "4/مج", "buy": 730.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 65, "name": "ميس صباح", "item": "تربو", "buy": 960.0, "down": 0.0, "pct": 0.5, "months": 14, "firstDate": ""}, {"id": 66, "name": "ابو بطه", "item": "فون", "buy": 2500.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 67, "name": "حسام صاحب احمد", "item": "سماعات", "buy": 3000.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 68, "name": "اية ميرنا", "item": "مفروشات", "buy": 630.0, "down": 0.0, "pct": 0.5, "months": 6, "firstDate": ""}, {"id": 69, "name": "اخت نهال", "item": "كبة تاتش", "buy": 1250.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 70, "name": "اخت نهال", "item": "هندبلاندر", "buy": 1880.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 71, "name": "زيزى", "item": "مفروشات", "buy": 700.0, "down": 0.0, "pct": 0.5, "months": 5, "firstDate": ""}, {"id": 72, "name": "ماما", "item": "ستاير", "buy": 935.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 73, "name": "ام رزان", "item": "مفروشات", "buy": 3050.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 74, "name": "ام اروى", "item": "مفروشات", "buy": 2400.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 75, "name": "ام فتحى", "item": "مفروشات", "buy": 4100.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 76, "name": "ايه محمود", "item": "ساعة", "buy": 4600.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 77, "name": "اخت ميرنا", "item": "حافظة", "buy": 950.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 78, "name": "ميرنا", "item": "مرتبة", "buy": 7250.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 79, "name": "حمات هالة", "item": "مفروشات", "buy": 2000.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 80, "name": "هبه صاحبه امل", "item": "اكيا", "buy": 330.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 81, "name": "ام نعمه", "item": "غسالة", "buy": 10600.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 82, "name": "احمد شحاته", "item": "مفروشات", "buy": 1500.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 83, "name": "هدى صاحبة مروة", "item": "فون", "buy": 7200.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 84, "name": "ام سارة", "item": "مفروشات", "buy": 2000.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 85, "name": "دعاء فوزى", "item": "2/حافظه", "buy": 1340.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 86, "name": "نورة صاحبة ياسمين", "item": "مفروشات", "buy": 1150.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 87, "name": "منار ال70", "item": "مفروشات", "buy": 2400.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 88, "name": "ام عبد الله حضانه", "item": "طقم بيضات", "buy": 500.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 89, "name": "احمد عوض", "item": "سخان ارستون", "buy": 3150.0, "down": 0.0, "pct": 0.3, "months": 10, "firstDate": ""}, {"id": 90, "name": "اسلام ام ذياد", "item": "سجادة", "buy": 1400.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 91, "name": "ام محمد", "item": "حافظة", "buy": 950.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 92, "name": "تبع نجاة", "item": "حافظة", "buy": 4400.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 93, "name": "راضى ابراهيم", "item": "هونر", "buy": 6800.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 94, "name": "اميرة تبع نجاة", "item": "هونر", "buy": 16800.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 95, "name": "مريم ال15", "item": "طقم ركنة", "buy": 870.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 96, "name": "ياسمين ال15", "item": "مفرش", "buy": 250.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 97, "name": "ياسمين ال15", "item": "ستارة", "buy": 400.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 98, "name": "ام محمد ميرنا", "item": "حافظة", "buy": 1100.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 99, "name": "نورا ميرنا", "item": "مفروشات", "buy": 1800.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 100, "name": "ام اروى", "item": "مفروشات", "buy": 1020.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 101, "name": "ايمان ميرنا", "item": "دفايه+سخان", "buy": 4360.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 102, "name": "هالة", "item": "مفروشات", "buy": 1360.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 103, "name": "حماتى", "item": "فون", "buy": 660.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 104, "name": "حماتى", "item": "كفر مرتبه", "buy": 180.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 105, "name": "احمد عوض", "item": "ساعه", "buy": 930.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 106, "name": "عثمان", "item": "2/ بطانية", "buy": 2200.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 107, "name": "ميرنا", "item": "كفر انترية", "buy": 1200.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 108, "name": "احمد راضى", "item": "فون", "buy": 17250.0, "down": 11000.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 109, "name": "عماد اخو محمد السيد", "item": "فون", "buy": 7200.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 110, "name": "محمد طة", "item": "مفروشات", "buy": 1800.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 111, "name": "هاجر ازهرى", "item": "كفر باندا", "buy": 660.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 112, "name": "اميرة", "item": "كبة تاتش", "buy": 2925.0, "down": 0.0, "pct": 0.51, "months": 10, "firstDate": ""}, {"id": 113, "name": "امل", "item": "لعب اطفال", "buy": 2530.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 114, "name": "شيماء ال15", "item": "خلاط+ مفروشات", "buy": 6800.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 115, "name": "نورهان عماد", "item": "مفروشات", "buy": 4720.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 116, "name": "محمدحسن", "item": "دارجة", "buy": 7200.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 117, "name": "هالة", "item": "مفروشات", "buy": 200.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 118, "name": "رحمه", "item": "مفروشات", "buy": 1285.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 119, "name": "احمد عوض", "item": "عباية+عجلة", "buy": 2800.0, "down": 0.0, "pct": 0.35, "months": 12, "firstDate": ""}, {"id": 120, "name": "ام اسلام", "item": "ستارة بلكونة", "buy": 160.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 121, "name": "ام اسلام", "item": "ديب فريزر", "buy": 10600.0, "down": 0.0, "pct": 0.41, "months": 12, "firstDate": ""}, {"id": 122, "name": "ميرنا", "item": "مفروشات", "buy": 380.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 123, "name": "ام عبدة ميرنا", "item": "مفروشات", "buy": 1200.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 124, "name": "ااسلام الطيب", "item": "motorel", "buy": 4650.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 125, "name": "ايه نبيل", "item": "مفروشات", "buy": 3000.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 126, "name": "الشحات عامر", "item": "6c", "buy": 7110.0, "down": 0.0, "pct": 0.35, "months": 10, "firstDate": ""}, {"id": 127, "name": "هدير", "item": "6برو", "buy": 13700.0, "down": 0.0, "pct": 0.4, "months": 10, "firstDate": ""}, {"id": 128, "name": "ابو مازن", "item": "كاوتش", "buy": 2500.0, "down": 0.0, "pct": 0.2, "months": 6, "firstDate": ""}, {"id": 129, "name": "ميرنا", "item": "طقم حلل", "buy": 5945.0, "down": 0.0, "pct": 0.4, "months": 13, "firstDate": ""}, {"id": 130, "name": "م/ صفاء", "item": "مفروشات", "buy": 800.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 131, "name": "شمياء ال15", "item": "كفر مرتبه", "buy": 1100.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 132, "name": "م/ علاء", "item": "جهاز بخار", "buy": 3600.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 133, "name": "نورهان عماد", "item": "مبرد", "buy": 6400.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 134, "name": "امانى شعبان", "item": "مروحه", "buy": 2000.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 135, "name": "امانى شعبان", "item": "مروحه", "buy": 1860.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 136, "name": "امانى شعبان", "item": "مروحه", "buy": 2000.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 137, "name": "اميرة", "item": "مروحه", "buy": 2000.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 138, "name": "حماتى", "item": "مروحه", "buy": 2000.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 139, "name": "ميرنا", "item": "مروحه", "buy": 2000.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 140, "name": "ام يزن", "item": "مروحه", "buy": 1840.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 141, "name": "امل", "item": "مفارش", "buy": 2770.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 142, "name": "ميرنا", "item": "كفر باندا", "buy": 670.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 143, "name": "اخت نهال", "item": "مفروشات", "buy": 2960.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 144, "name": "ام فتحى", "item": "مفرش", "buy": 130.0, "down": 0.0, "pct": 0.5, "months": 4, "firstDate": ""}, {"id": 145, "name": "ميرنا", "item": "ملايه عدى", "buy": 640.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 146, "name": "ميرنا", "item": "مفروشات", "buy": 1165.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 147, "name": "هاجر ازهرى", "item": "كفر مرتبه", "buy": 235.0, "down": 0.0, "pct": 0.5, "months": 5, "firstDate": ""}, {"id": 148, "name": "سيد على", "item": "عجلة", "buy": 2200.0, "down": 0.0, "pct": 0.4, "months": 13, "firstDate": ""}, {"id": 149, "name": "سيد على", "item": "105", "buy": 1200.0, "down": 0.0, "pct": 0.4, "months": 10, "firstDate": ""}, {"id": 150, "name": "بابا", "item": "كفر سفرة", "buy": 570.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 151, "name": "ميرنا", "item": "نوكيا", "buy": 900.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 152, "name": "بابا", "item": "4/ستايرة", "buy": 1060.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 153, "name": "ميرنا", "item": "تكييف", "buy": 8500.0, "down": 0.0, "pct": 0.4, "months": 10, "firstDate": ""}, {"id": 154, "name": "ميرنا", "item": "حافظة", "buy": 1000.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 155, "name": "احمد ال16", "item": "بجامة", "buy": 1000.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 156, "name": "هدير", "item": "بجامات", "buy": 2000.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 157, "name": "حمزة", "item": "عجلة", "buy": 2800.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 158, "name": "ميرنا", "item": "فون", "buy": 9900.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 159, "name": "ميرنا", "item": "مروحة", "buy": 2240.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 160, "name": "محمد وردانى", "item": "بضاعة", "buy": 4000.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 161, "name": "ميرنا", "item": "مكوة شعر", "buy": 2200.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 162, "name": "مرات تامر", "item": "مايوهات", "buy": 1400.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 163, "name": "امل", "item": "مايوهات", "buy": 1330.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 164, "name": "رحمة", "item": "مايوهات", "buy": 400.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 165, "name": "تبع ابلة ايمان", "item": "مايوهات", "buy": 1600.0, "down": 0.0, "pct": 0.5, "months": 8, "firstDate": ""}, {"id": 166, "name": "ميرنا", "item": "مروحة", "buy": 2000.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 167, "name": "حمادة", "item": "بضاعة", "buy": 10000.0, "down": 0.0, "pct": 0.4, "months": 10, "firstDate": ""}, {"id": 168, "name": "ميرنا", "item": "سخان", "buy": 8000.0, "down": 0.0, "pct": 0.4, "months": 12, "firstDate": ""}, {"id": 169, "name": "ميرنا", "item": "اير فرير", "buy": 4300.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 170, "name": "مازن موبى شوب", "item": "ايفون", "buy": 17330.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 171, "name": "عبداالله مخازن", "item": "بوتجاز", "buy": 8700.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 172, "name": "محمد السيد ادارى", "item": "A17", "buy": 12100.0, "down": 0.0, "pct": 0.5, "months": 11, "firstDate": ""}, {"id": 173, "name": "محمد ابو حنين", "item": "c85", "buy": 8400.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 174, "name": "ميرنا", "item": "هدوم", "buy": 3000.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 175, "name": "صاحب خالو", "item": "هدوم", "buy": 1460.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 176, "name": "اميرة", "item": "ترنجات", "buy": 730.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 177, "name": "اميرة", "item": "ترنجات", "buy": 500.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 178, "name": "طنط نفين", "item": "ترنجات", "buy": 730.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 179, "name": "اسراء ال11", "item": "ترنجات", "buy": 2200.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 180, "name": "هالة", "item": "هدوم", "buy": 1600.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 181, "name": "صاحبة هالة", "item": "هدوم", "buy": 1400.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 182, "name": "محمد على مازن", "item": "2/A6", "buy": 16000.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 183, "name": "عم اسماعيل صيانه", "item": "2/A6x", "buy": 14600.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 184, "name": "محمد رفعت", "item": "كبة تاتش", "buy": 1350.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 185, "name": "وحيد مصطفى", "item": "سماعة", "buy": 900.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 186, "name": "ابو حسام فراخ", "item": "x6d", "buy": 10000.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 187, "name": "مروة مدرسة", "item": "غسالة اطباق", "buy": 22800.0, "down": 0.0, "pct": 0.5, "months": 11, "firstDate": ""}, {"id": 188, "name": "احمد عوض", "item": "قاعدة حمام", "buy": 2000.0, "down": 0.0, "pct": 0.5, "months": 12, "firstDate": ""}, {"id": 189, "name": "شيماء", "item": "هدوم", "buy": 1500.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 190, "name": "محمد ميكو", "item": "ميزان", "buy": 2000.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 191, "name": "ام هبة", "item": "خلاط", "buy": 4500.0, "down": 0.0, "pct": 0.5, "months": 10, "firstDate": ""}, {"id": 192, "name": "هانى شاكر", "item": "شاشة", "buy": 5500.0, "down": 0.0, "pct": 0.2, "months": 10, "firstDate": ""}];
+const SEED_PAYMENTS = [{"id": 1, "customerId": 1, "date": "2025-10-15", "amount": 200.0, "note": ""}, {"id": 2, "customerId": 1, "date": "2025-11-15", "amount": 200.0, "note": ""}, {"id": 3, "customerId": 1, "date": "2025-12-15", "amount": 200.0, "note": ""}, {"id": 4, "customerId": 1, "date": "2026-01-15", "amount": 200.0, "note": ""}, {"id": 5, "customerId": 1, "date": "2026-02-15", "amount": 200.0, "note": ""}, {"id": 6, "customerId": 1, "date": "2026-03-15", "amount": 200.0, "note": ""}, {"id": 7, "customerId": 1, "date": "2026-04-15", "amount": 200.0, "note": ""}, {"id": 8, "customerId": 1, "date": "2026-05-15", "amount": 200.0, "note": ""}, {"id": 9, "customerId": 1, "date": "2026-06-15", "amount": 200.0, "note": ""}, {"id": 10, "customerId": 2, "date": "2025-11-15", "amount": 100.0, "note": ""}, {"id": 11, "customerId": 2, "date": "2025-12-15", "amount": 100.0, "note": ""}, {"id": 12, "customerId": 2, "date": "2026-01-15", "amount": 100.0, "note": ""}, {"id": 13, "customerId": 2, "date": "2026-02-15", "amount": 100.0, "note": ""}, {"id": 14, "customerId": 2, "date": "2026-03-15", "amount": 100.0, "note": ""}, {"id": 15, "customerId": 2, "date": "2026-04-15", "amount": 100.0, "note": ""}, {"id": 16, "customerId": 2, "date": "2026-05-15", "amount": 100.0, "note": ""}, {"id": 17, "customerId": 2, "date": "2026-06-15", "amount": 100.0, "note": ""}, {"id": 18, "customerId": 2, "date": "2026-07-15", "amount": 100.0, "note": ""}, {"id": 19, "customerId": 2, "date": "2026-08-15", "amount": 75.0, "note": ""}, {"id": 20, "customerId": 3, "date": "2025-10-15", "amount": 270.0, "note": ""}, {"id": 21, "customerId": 3, "date": "2025-11-15", "amount": 270.0, "note": ""}, {"id": 22, "customerId": 3, "date": "2025-12-15", "amount": 270.0, "note": ""}, {"id": 23, "customerId": 3, "date": "2026-01-15", "amount": 270.0, "note": ""}, {"id": 24, "customerId": 3, "date": "2026-02-15", "amount": 270.0, "note": ""}, {"id": 25, "customerId": 3, "date": "2026-03-15", "amount": 270.0, "note": ""}, {"id": 26, "customerId": 3, "date": "2026-04-15", "amount": 270.0, "note": ""}, {"id": 27, "customerId": 3, "date": "2026-05-15", "amount": 270.0, "note": ""}, {"id": 28, "customerId": 3, "date": "2026-06-15", "amount": 270.0, "note": ""}, {"id": 29, "customerId": 3, "date": "2026-07-15", "amount": 270.0, "note": ""}, {"id": 30, "customerId": 4, "date": "2025-10-15", "amount": 410.0, "note": ""}, {"id": 31, "customerId": 4, "date": "2025-11-15", "amount": 410.0, "note": ""}, {"id": 32, "customerId": 4, "date": "2025-12-15", "amount": 410.0, "note": ""}, {"id": 33, "customerId": 4, "date": "2026-01-15", "amount": 410.0, "note": ""}, {"id": 34, "customerId": 4, "date": "2026-02-15", "amount": 410.0, "note": ""}, {"id": 35, "customerId": 4, "date": "2026-03-15", "amount": 410.0, "note": ""}, {"id": 36, "customerId": 4, "date": "2026-04-15", "amount": 410.0, "note": ""}, {"id": 37, "customerId": 4, "date": "2026-05-15", "amount": 430.0, "note": ""}, {"id": 38, "customerId": 5, "date": "2025-10-15", "amount": 225.0, "note": ""}, {"id": 39, "customerId": 5, "date": "2025-11-15", "amount": 225.0, "note": ""}, {"id": 40, "customerId": 5, "date": "2025-12-15", "amount": 225.0, "note": ""}, {"id": 41, "customerId": 5, "date": "2026-01-15", "amount": 225.0, "note": ""}, {"id": 42, "customerId": 5, "date": "2026-02-15", "amount": 225.0, "note": ""}, {"id": 43, "customerId": 5, "date": "2026-03-15", "amount": 225.0, "note": ""}, {"id": 44, "customerId": 5, "date": "2026-04-15", "amount": 225.0, "note": ""}, {"id": 45, "customerId": 5, "date": "2026-05-15", "amount": 225.0, "note": ""}, {"id": 46, "customerId": 5, "date": "2026-06-15", "amount": 225.0, "note": ""}, {"id": 47, "customerId": 5, "date": "2026-07-15", "amount": 225.0, "note": ""}, {"id": 48, "customerId": 5, "date": "2026-08-15", "amount": 225.0, "note": ""}, {"id": 49, "customerId": 6, "date": "2025-11-15", "amount": 125.0, "note": ""}, {"id": 50, "customerId": 6, "date": "2025-12-15", "amount": 125.0, "note": ""}, {"id": 51, "customerId": 6, "date": "2026-01-15", "amount": 125.0, "note": ""}, {"id": 52, "customerId": 6, "date": "2026-02-15", "amount": 125.0, "note": ""}, {"id": 53, "customerId": 6, "date": "2026-03-15", "amount": 125.0, "note": ""}, {"id": 54, "customerId": 6, "date": "2026-04-15", "amount": 125.0, "note": ""}, {"id": 55, "customerId": 6, "date": "2026-05-15", "amount": 125.0, "note": ""}, {"id": 56, "customerId": 6, "date": "2026-06-15", "amount": 125.0, "note": ""}, {"id": 57, "customerId": 6, "date": "2026-07-15", "amount": 125.0, "note": ""}, {"id": 58, "customerId": 6, "date": "2026-08-15", "amount": 125.0, "note": ""}, {"id": 59, "customerId": 6, "date": "2026-09-15", "amount": 125.0, "note": ""}, {"id": 60, "customerId": 6, "date": "2026-10-15", "amount": 95.0, "note": ""}, {"id": 61, "customerId": 7, "date": "2025-10-15", "amount": 240.0, "note": ""}, {"id": 62, "customerId": 7, "date": "2025-11-15", "amount": 240.0, "note": ""}, {"id": 63, "customerId": 7, "date": "2025-12-15", "amount": 240.0, "note": ""}, {"id": 64, "customerId": 7, "date": "2026-01-15", "amount": 240.0, "note": ""}, {"id": 65, "customerId": 7, "date": "2026-02-15", "amount": 240.0, "note": ""}, {"id": 66, "customerId": 7, "date": "2026-03-15", "amount": 240.0, "note": ""}, {"id": 67, "customerId": 7, "date": "2026-04-15", "amount": 240.0, "note": ""}, {"id": 68, "customerId": 7, "date": "2026-05-15", "amount": 240.0, "note": ""}, {"id": 69, "customerId": 7, "date": "2026-06-15", "amount": 240.0, "note": ""}, {"id": 70, "customerId": 7, "date": "2026-07-15", "amount": 240.0, "note": ""}, {"id": 71, "customerId": 8, "date": "2025-10-15", "amount": 405.0, "note": ""}, {"id": 72, "customerId": 8, "date": "2025-11-15", "amount": 405.0, "note": ""}, {"id": 73, "customerId": 8, "date": "2025-12-15", "amount": 405.0, "note": ""}, {"id": 74, "customerId": 8, "date": "2026-01-15", "amount": 405.0, "note": ""}, {"id": 75, "customerId": 8, "date": "2026-02-15", "amount": 405.0, "note": ""}, {"id": 76, "customerId": 8, "date": "2026-03-15", "amount": 405.0, "note": ""}, {"id": 77, "customerId": 8, "date": "2026-04-15", "amount": 405.0, "note": ""}, {"id": 78, "customerId": 8, "date": "2026-05-15", "amount": 405.0, "note": ""}, {"id": 79, "customerId": 8, "date": "2026-06-15", "amount": 405.0, "note": ""}, {"id": 80, "customerId": 8, "date": "2026-07-15", "amount": 405.0, "note": ""}, {"id": 81, "customerId": 9, "date": "2025-10-15", "amount": 120.0, "note": ""}, {"id": 82, "customerId": 9, "date": "2025-11-15", "amount": 120.0, "note": ""}, {"id": 83, "customerId": 9, "date": "2025-12-15", "amount": 120.0, "note": ""}, {"id": 84, "customerId": 9, "date": "2026-01-15", "amount": 120.0, "note": ""}, {"id": 85, "customerId": 9, "date": "2026-02-15", "amount": 120.0, "note": ""}, {"id": 86, "customerId": 9, "date": "2026-03-15", "amount": 120.0, "note": ""}, {"id": 87, "customerId": 9, "date": "2026-04-15", "amount": 120.0, "note": ""}, {"id": 88, "customerId": 9, "date": "2026-05-15", "amount": 120.0, "note": ""}, {"id": 89, "customerId": 9, "date": "2026-06-15", "amount": 120.0, "note": ""}, {"id": 90, "customerId": 9, "date": "2026-07-15", "amount": 120.0, "note": ""}, {"id": 91, "customerId": 9, "date": "2026-08-15", "amount": 195.0, "note": ""}, {"id": 92, "customerId": 10, "date": "2025-10-15", "amount": 210.0, "note": ""}, {"id": 93, "customerId": 10, "date": "2025-11-15", "amount": 210.0, "note": ""}, {"id": 94, "customerId": 10, "date": "2025-12-15", "amount": 210.0, "note": ""}, {"id": 95, "customerId": 10, "date": "2026-01-15", "amount": 210.0, "note": ""}, {"id": 96, "customerId": 10, "date": "2026-02-15", "amount": 210.0, "note": ""}, {"id": 97, "customerId": 10, "date": "2026-03-15", "amount": 210.0, "note": ""}, {"id": 98, "customerId": 10, "date": "2026-04-15", "amount": 210.0, "note": ""}, {"id": 99, "customerId": 10, "date": "2026-05-15", "amount": 210.0, "note": ""}, {"id": 100, "customerId": 10, "date": "2026-06-15", "amount": 210.0, "note": ""}, {"id": 101, "customerId": 10, "date": "2026-07-15", "amount": 210.0, "note": ""}, {"id": 102, "customerId": 10, "date": "2026-08-15", "amount": 210.0, "note": ""}, {"id": 103, "customerId": 10, "date": "2026-09-15", "amount": 300.0, "note": ""}, {"id": 104, "customerId": 11, "date": "2026-01-15", "amount": 100.0, "note": ""}, {"id": 105, "customerId": 11, "date": "2026-02-15", "amount": 100.0, "note": ""}, {"id": 106, "customerId": 11, "date": "2026-03-15", "amount": 100.0, "note": ""}, {"id": 107, "customerId": 11, "date": "2026-04-15", "amount": 100.0, "note": ""}, {"id": 108, "customerId": 11, "date": "2026-05-15", "amount": 100.0, "note": ""}, {"id": 109, "customerId": 11, "date": "2026-06-15", "amount": 100.0, "note": ""}, {"id": 110, "customerId": 11, "date": "2026-07-15", "amount": 100.0, "note": ""}, {"id": 111, "customerId": 11, "date": "2026-08-15", "amount": 100.0, "note": ""}, {"id": 112, "customerId": 11, "date": "2026-09-15", "amount": 100.0, "note": ""}, {"id": 113, "customerId": 11, "date": "2026-10-15", "amount": 100.0, "note": ""}, {"id": 114, "customerId": 11, "date": "2026-11-15", "amount": 100.0, "note": ""}, {"id": 115, "customerId": 11, "date": "2026-12-15", "amount": 100.0, "note": ""}, {"id": 116, "customerId": 12, "date": "2025-10-15", "amount": 700.0, "note": ""}, {"id": 117, "customerId": 12, "date": "2025-11-15", "amount": 700.0, "note": ""}, {"id": 118, "customerId": 12, "date": "2025-12-15", "amount": 700.0, "note": ""}, {"id": 119, "customerId": 12, "date": "2026-01-15", "amount": 700.0, "note": ""}, {"id": 120, "customerId": 12, "date": "2026-02-15", "amount": 700.0, "note": ""}, {"id": 121, "customerId": 12, "date": "2026-03-15", "amount": 700.0, "note": ""}, {"id": 122, "customerId": 12, "date": "2026-04-15", "amount": 700.0, "note": ""}, {"id": 123, "customerId": 12, "date": "2026-05-15", "amount": 700.0, "note": ""}, {"id": 124, "customerId": 12, "date": "2026-06-15", "amount": 700.0, "note": ""}, {"id": 125, "customerId": 12, "date": "2026-07-15", "amount": 700.0, "note": ""}, {"id": 126, "customerId": 12, "date": "2026-08-15", "amount": 700.0, "note": ""}, {"id": 127, "customerId": 12, "date": "2026-09-15", "amount": 805.0, "note": ""}, {"id": 128, "customerId": 13, "date": "2025-10-15", "amount": 50.0, "note": ""}, {"id": 129, "customerId": 13, "date": "2025-11-15", "amount": 50.0, "note": ""}, {"id": 130, "customerId": 13, "date": "2025-12-15", "amount": 50.0, "note": ""}, {"id": 131, "customerId": 13, "date": "2026-01-15", "amount": 50.0, "note": ""}, {"id": 132, "customerId": 13, "date": "2026-02-15", "amount": 50.0, "note": ""}, {"id": 133, "customerId": 13, "date": "2026-03-15", "amount": 50.0, "note": ""}, {"id": 134, "customerId": 14, "date": "2025-10-15", "amount": 140.0, "note": ""}, {"id": 135, "customerId": 14, "date": "2025-11-15", "amount": 140.0, "note": ""}, {"id": 136, "customerId": 14, "date": "2025-12-15", "amount": 140.0, "note": ""}, {"id": 137, "customerId": 14, "date": "2026-01-15", "amount": 140.0, "note": ""}, {"id": 138, "customerId": 14, "date": "2026-02-15", "amount": 140.0, "note": ""}, {"id": 139, "customerId": 14, "date": "2026-03-15", "amount": 95.0, "note": ""}, {"id": 140, "customerId": 15, "date": "2025-10-15", "amount": 260.0, "note": ""}, {"id": 141, "customerId": 15, "date": "2025-11-15", "amount": 260.0, "note": ""}, {"id": 142, "customerId": 15, "date": "2025-12-15", "amount": 260.0, "note": ""}, {"id": 143, "customerId": 15, "date": "2026-01-15", "amount": 260.0, "note": ""}, {"id": 144, "customerId": 15, "date": "2026-02-15", "amount": 260.0, "note": ""}, {"id": 145, "customerId": 15, "date": "2026-03-15", "amount": 200.0, "note": ""}, {"id": 146, "customerId": 16, "date": "2025-10-15", "amount": 200.0, "note": ""}, {"id": 147, "customerId": 16, "date": "2025-11-15", "amount": 400.0, "note": ""}, {"id": 148, "customerId": 16, "date": "2025-12-15", "amount": 400.0, "note": ""}, {"id": 149, "customerId": 16, "date": "2026-01-15", "amount": 400.0, "note": ""}, {"id": 150, "customerId": 16, "date": "2026-02-15", "amount": 400.0, "note": ""}, {"id": 151, "customerId": 16, "date": "2026-03-15", "amount": 405.0, "note": ""}, {"id": 152, "customerId": 17, "date": "2025-10-15", "amount": 300.0, "note": ""}, {"id": 153, "customerId": 17, "date": "2025-11-15", "amount": 300.0, "note": ""}, {"id": 154, "customerId": 17, "date": "2025-12-15", "amount": 300.0, "note": ""}, {"id": 155, "customerId": 17, "date": "2026-01-15", "amount": 300.0, "note": ""}, {"id": 156, "customerId": 17, "date": "2026-02-15", "amount": 300.0, "note": ""}, {"id": 157, "customerId": 17, "date": "2026-03-15", "amount": 300.0, "note": ""}, {"id": 158, "customerId": 17, "date": "2026-04-15", "amount": 300.0, "note": ""}, {"id": 159, "customerId": 17, "date": "2026-05-15", "amount": 300.0, "note": ""}, {"id": 160, "customerId": 17, "date": "2026-06-15", "amount": 300.0, "note": ""}, {"id": 161, "customerId": 17, "date": "2026-07-15", "amount": 300.0, "note": ""}, {"id": 162, "customerId": 17, "date": "2026-08-15", "amount": 90.0, "note": ""}, {"id": 163, "customerId": 18, "date": "2025-10-15", "amount": 150.0, "note": ""}, {"id": 164, "customerId": 18, "date": "2025-11-15", "amount": 150.0, "note": ""}, {"id": 165, "customerId": 18, "date": "2025-12-15", "amount": 150.0, "note": ""}, {"id": 166, "customerId": 18, "date": "2026-01-15", "amount": 150.0, "note": ""}, {"id": 167, "customerId": 18, "date": "2026-02-15", "amount": 150.0, "note": ""}, {"id": 168, "customerId": 18, "date": "2026-03-15", "amount": 150.0, "note": ""}, {"id": 169, "customerId": 18, "date": "2026-04-15", "amount": 150.0, "note": ""}, {"id": 170, "customerId": 18, "date": "2026-05-15", "amount": 150.0, "note": ""}, {"id": 171, "customerId": 18, "date": "2026-06-15", "amount": 150.0, "note": ""}, {"id": 172, "customerId": 18, "date": "2026-07-15", "amount": 150.0, "note": ""}, {"id": 173, "customerId": 18, "date": "2026-08-15", "amount": 90.0, "note": ""}, {"id": 174, "customerId": 19, "date": "2025-10-15", "amount": 200.0, "note": ""}, {"id": 175, "customerId": 19, "date": "2025-11-15", "amount": 200.0, "note": ""}, {"id": 176, "customerId": 19, "date": "2025-12-15", "amount": 200.0, "note": ""}, {"id": 177, "customerId": 19, "date": "2026-01-15", "amount": 200.0, "note": ""}, {"id": 178, "customerId": 19, "date": "2026-02-15", "amount": 200.0, "note": ""}, {"id": 179, "customerId": 19, "date": "2026-03-15", "amount": 200.0, "note": ""}, {"id": 180, "customerId": 19, "date": "2026-04-15", "amount": 200.0, "note": ""}, {"id": 181, "customerId": 19, "date": "2026-05-15", "amount": 200.0, "note": ""}, {"id": 182, "customerId": 19, "date": "2026-06-15", "amount": 200.0, "note": ""}, {"id": 183, "customerId": 19, "date": "2026-07-15", "amount": 200.0, "note": ""}, {"id": 184, "customerId": 19, "date": "2026-08-15", "amount": 190.0, "note": ""}, {"id": 185, "customerId": 20, "date": "2025-10-15", "amount": 250.0, "note": ""}, {"id": 186, "customerId": 20, "date": "2025-11-15", "amount": 250.0, "note": ""}, {"id": 187, "customerId": 20, "date": "2025-12-15", "amount": 250.0, "note": ""}, {"id": 188, "customerId": 20, "date": "2026-01-15", "amount": 250.0, "note": ""}, {"id": 189, "customerId": 20, "date": "2026-02-15", "amount": 250.0, "note": ""}, {"id": 190, "customerId": 20, "date": "2026-03-15", "amount": 250.0, "note": ""}, {"id": 191, "customerId": 20, "date": "2026-04-15", "amount": 250.0, "note": ""}, {"id": 192, "customerId": 20, "date": "2026-05-15", "amount": 250.0, "note": ""}, {"id": 193, "customerId": 20, "date": "2026-06-15", "amount": 250.0, "note": ""}, {"id": 194, "customerId": 20, "date": "2026-07-15", "amount": 250.0, "note": ""}, {"id": 195, "customerId": 20, "date": "2026-08-15", "amount": 250.0, "note": ""}, {"id": 196, "customerId": 20, "date": "2026-09-15", "amount": 175.0, "note": ""}, {"id": 197, "customerId": 21, "date": "2025-11-15", "amount": 120.0, "note": ""}, {"id": 198, "customerId": 21, "date": "2025-12-15", "amount": 120.0, "note": ""}, {"id": 199, "customerId": 21, "date": "2026-01-15", "amount": 120.0, "note": ""}, {"id": 200, "customerId": 21, "date": "2026-02-15", "amount": 120.0, "note": ""}, {"id": 201, "customerId": 21, "date": "2026-03-15", "amount": 120.0, "note": ""}, {"id": 202, "customerId": 21, "date": "2026-04-15", "amount": 120.0, "note": ""}, {"id": 203, "customerId": 21, "date": "2026-05-15", "amount": 120.0, "note": ""}, {"id": 204, "customerId": 21, "date": "2026-06-15", "amount": 120.0, "note": ""}, {"id": 205, "customerId": 21, "date": "2026-07-15", "amount": 120.0, "note": ""}, {"id": 206, "customerId": 21, "date": "2026-08-15", "amount": 120.0, "note": ""}, {"id": 207, "customerId": 21, "date": "2026-09-15", "amount": 120.0, "note": ""}, {"id": 208, "customerId": 21, "date": "2026-10-15", "amount": 120.0, "note": ""}, {"id": 209, "customerId": 22, "date": "2025-11-15", "amount": 50.0, "note": ""}, {"id": 210, "customerId": 22, "date": "2025-12-15", "amount": 50.0, "note": ""}, {"id": 211, "customerId": 22, "date": "2026-01-15", "amount": 50.0, "note": ""}, {"id": 212, "customerId": 22, "date": "2026-02-15", "amount": 50.0, "note": ""}, {"id": 213, "customerId": 22, "date": "2026-03-15", "amount": 50.0, "note": ""}, {"id": 214, "customerId": 22, "date": "2026-04-15", "amount": 50.0, "note": ""}, {"id": 215, "customerId": 22, "date": "2026-05-15", "amount": 50.0, "note": ""}, {"id": 216, "customerId": 22, "date": "2026-06-15", "amount": 50.0, "note": ""}, {"id": 217, "customerId": 22, "date": "2026-07-15", "amount": 50.0, "note": ""}, {"id": 218, "customerId": 23, "date": "2025-12-15", "amount": 510.0, "note": ""}, {"id": 219, "customerId": 23, "date": "2026-01-15", "amount": 510.0, "note": ""}, {"id": 220, "customerId": 23, "date": "2026-02-15", "amount": 510.0, "note": ""}, {"id": 221, "customerId": 23, "date": "2026-04-15", "amount": 510.0, "note": ""}, {"id": 222, "customerId": 23, "date": "2026-05-15", "amount": 510.0, "note": ""}, {"id": 223, "customerId": 23, "date": "2026-06-15", "amount": 510.0, "note": ""}, {"id": 224, "customerId": 23, "date": "2026-07-15", "amount": 510.0, "note": ""}, {"id": 225, "customerId": 23, "date": "2026-08-15", "amount": 510.0, "note": ""}, {"id": 226, "customerId": 23, "date": "2026-09-15", "amount": 510.0, "note": ""}, {"id": 227, "customerId": 23, "date": "2026-10-15", "amount": 510.0, "note": ""}, {"id": 228, "customerId": 24, "date": "2025-12-15", "amount": 400.0, "note": ""}, {"id": 229, "customerId": 24, "date": "2026-01-15", "amount": 400.0, "note": ""}, {"id": 230, "customerId": 24, "date": "2026-02-15", "amount": 400.0, "note": ""}, {"id": 231, "customerId": 24, "date": "2026-04-15", "amount": 400.0, "note": ""}, {"id": 232, "customerId": 24, "date": "2026-05-15", "amount": 400.0, "note": ""}, {"id": 233, "customerId": 24, "date": "2026-06-15", "amount": 400.0, "note": ""}, {"id": 234, "customerId": 24, "date": "2026-07-15", "amount": 400.0, "note": ""}, {"id": 235, "customerId": 24, "date": "2026-08-15", "amount": 400.0, "note": ""}, {"id": 236, "customerId": 24, "date": "2026-09-15", "amount": 400.0, "note": ""}, {"id": 237, "customerId": 24, "date": "2026-10-15", "amount": 400.0, "note": ""}, {"id": 238, "customerId": 25, "date": "2025-10-15", "amount": 500.0, "note": ""}, {"id": 239, "customerId": 25, "date": "2025-11-15", "amount": 500.0, "note": ""}, {"id": 240, "customerId": 25, "date": "2025-12-15", "amount": 500.0, "note": ""}, {"id": 241, "customerId": 25, "date": "2026-01-15", "amount": 500.0, "note": ""}, {"id": 242, "customerId": 25, "date": "2026-02-15", "amount": 500.0, "note": ""}, {"id": 243, "customerId": 25, "date": "2026-03-15", "amount": 500.0, "note": ""}, {"id": 244, "customerId": 25, "date": "2026-04-15", "amount": 375.0, "note": ""}, {"id": 245, "customerId": 26, "date": "2025-10-15", "amount": 300.0, "note": ""}, {"id": 246, "customerId": 26, "date": "2025-11-15", "amount": 300.0, "note": ""}, {"id": 247, "customerId": 26, "date": "2025-12-15", "amount": 300.0, "note": ""}, {"id": 248, "customerId": 26, "date": "2026-01-15", "amount": 300.0, "note": ""}, {"id": 249, "customerId": 26, "date": "2026-02-15", "amount": 300.0, "note": ""}, {"id": 250, "customerId": 27, "date": "2025-10-15", "amount": 200.0, "note": ""}, {"id": 251, "customerId": 27, "date": "2025-11-15", "amount": 200.0, "note": ""}, {"id": 252, "customerId": 27, "date": "2025-12-15", "amount": 200.0, "note": ""}, {"id": 253, "customerId": 27, "date": "2026-01-15", "amount": 200.0, "note": ""}, {"id": 254, "customerId": 27, "date": "2026-02-15", "amount": 200.0, "note": ""}, {"id": 255, "customerId": 27, "date": "2026-03-15", "amount": 200.0, "note": ""}, {"id": 256, "customerId": 27, "date": "2026-04-15", "amount": 225.0, "note": ""}, {"id": 257, "customerId": 28, "date": "2025-10-15", "amount": 100.0, "note": ""}, {"id": 258, "customerId": 28, "date": "2025-11-15", "amount": 100.0, "note": ""}, {"id": 259, "customerId": 28, "date": "2025-12-15", "amount": 100.0, "note": ""}, {"id": 260, "customerId": 28, "date": "2026-01-15", "amount": 100.0, "note": ""}, {"id": 261, "customerId": 28, "date": "2026-02-15", "amount": 100.0, "note": ""}, {"id": 262, "customerId": 28, "date": "2026-03-15", "amount": 40.0, "note": ""}, {"id": 263, "customerId": 29, "date": "2025-11-15", "amount": 200.0, "note": ""}, {"id": 264, "customerId": 29, "date": "2025-12-15", "amount": 200.0, "note": ""}, {"id": 265, "customerId": 29, "date": "2026-01-15", "amount": 200.0, "note": ""}, {"id": 266, "customerId": 29, "date": "2026-02-15", "amount": 200.0, "note": ""}, {"id": 267, "customerId": 29, "date": "2026-03-15", "amount": 200.0, "note": ""}, {"id": 268, "customerId": 29, "date": "2026-04-15", "amount": 200.0, "note": ""}, {"id": 269, "customerId": 29, "date": "2026-05-15", "amount": 200.0, "note": ""}, {"id": 270, "customerId": 29, "date": "2026-06-15", "amount": 200.0, "note": ""}, {"id": 271, "customerId": 29, "date": "2026-07-15", "amount": 202.0, "note": ""}, {"id": 272, "customerId": 29, "date": "2026-08-15", "amount": 200.0, "note": ""}, {"id": 273, "customerId": 30, "date": "2025-10-15", "amount": 100.0, "note": ""}, {"id": 274, "customerId": 30, "date": "2025-11-15", "amount": 100.0, "note": ""}, {"id": 275, "customerId": 30, "date": "2025-12-15", "amount": 100.0, "note": ""}, {"id": 276, "customerId": 30, "date": "2026-01-15", "amount": 100.0, "note": ""}, {"id": 277, "customerId": 30, "date": "2026-02-15", "amount": 100.0, "note": ""}, {"id": 278, "customerId": 30, "date": "2026-03-15", "amount": 100.0, "note": ""}, {"id": 279, "customerId": 30, "date": "2026-04-15", "amount": 100.0, "note": ""}, {"id": 280, "customerId": 30, "date": "2026-05-15", "amount": 100.0, "note": ""}, {"id": 281, "customerId": 30, "date": "2026-06-15", "amount": 100.0, "note": ""}, {"id": 282, "customerId": 30, "date": "2026-07-15", "amount": 100.0, "note": ""}, {"id": 283, "customerId": 30, "date": "2026-08-15", "amount": 125.0, "note": ""}, {"id": 284, "customerId": 31, "date": "2025-10-15", "amount": 151.0, "note": ""}, {"id": 285, "customerId": 31, "date": "2025-11-15", "amount": 200.0, "note": ""}, {"id": 286, "customerId": 31, "date": "2025-12-15", "amount": 200.0, "note": ""}, {"id": 287, "customerId": 31, "date": "2026-01-15", "amount": 200.0, "note": ""}, {"id": 288, "customerId": 31, "date": "2026-02-15", "amount": 200.0, "note": ""}, {"id": 289, "customerId": 31, "date": "2026-03-15", "amount": 200.0, "note": ""}, {"id": 290, "customerId": 31, "date": "2026-04-15", "amount": 200.0, "note": ""}, {"id": 291, "customerId": 31, "date": "2026-05-15", "amount": 200.0, "note": ""}, {"id": 292, "customerId": 31, "date": "2026-06-15", "amount": 200.0, "note": ""}, {"id": 293, "customerId": 31, "date": "2026-07-15", "amount": 200.0, "note": ""}, {"id": 294, "customerId": 31, "date": "2026-08-15", "amount": 200.0, "note": ""}, {"id": 295, "customerId": 32, "date": "2025-10-15", "amount": 200.0, "note": ""}, {"id": 296, "customerId": 32, "date": "2025-11-15", "amount": 200.0, "note": ""}, {"id": 297, "customerId": 32, "date": "2025-12-15", "amount": 200.0, "note": ""}, {"id": 298, "customerId": 32, "date": "2026-01-15", "amount": 200.0, "note": ""}, {"id": 299, "customerId": 32, "date": "2026-02-15", "amount": 200.0, "note": ""}, {"id": 300, "customerId": 32, "date": "2026-03-15", "amount": 200.0, "note": ""}, {"id": 301, "customerId": 32, "date": "2026-04-15", "amount": 200.0, "note": ""}, {"id": 302, "customerId": 32, "date": "2026-05-15", "amount": 200.0, "note": ""}, {"id": 303, "customerId": 32, "date": "2026-06-15", "amount": 200.0, "note": ""}, {"id": 304, "customerId": 32, "date": "2026-07-15", "amount": 200.0, "note": ""}, {"id": 305, "customerId": 32, "date": "2026-08-15", "amount": 205.0, "note": ""}, {"id": 306, "customerId": 33, "date": "2025-12-15", "amount": 100.0, "note": ""}, {"id": 307, "customerId": 33, "date": "2026-01-15", "amount": 100.0, "note": ""}, {"id": 308, "customerId": 33, "date": "2026-02-15", "amount": 100.0, "note": ""}, {"id": 309, "customerId": 33, "date": "2026-03-15", "amount": 100.0, "note": ""}, {"id": 310, "customerId": 33, "date": "2026-04-15", "amount": 100.0, "note": ""}, {"id": 311, "customerId": 33, "date": "2026-05-15", "amount": 100.0, "note": ""}, {"id": 312, "customerId": 33, "date": "2026-06-15", "amount": 100.0, "note": ""}, {"id": 313, "customerId": 33, "date": "2026-07-15", "amount": 100.0, "note": ""}, {"id": 314, "customerId": 33, "date": "2026-08-15", "amount": 100.0, "note": ""}, {"id": 315, "customerId": 33, "date": "2026-09-15", "amount": 120.0, "note": ""}, {"id": 316, "customerId": 34, "date": "2025-11-15", "amount": 100.0, "note": ""}, {"id": 317, "customerId": 34, "date": "2025-12-15", "amount": 100.0, "note": ""}, {"id": 318, "customerId": 34, "date": "2026-01-15", "amount": 100.0, "note": ""}, {"id": 319, "customerId": 34, "date": "2026-02-15", "amount": 100.0, "note": ""}, {"id": 320, "customerId": 34, "date": "2026-03-15", "amount": 100.0, "note": ""}, {"id": 321, "customerId": 34, "date": "2026-04-15", "amount": 100.0, "note": ""}, {"id": 322, "customerId": 34, "date": "2026-05-15", "amount": 100.0, "note": ""}, {"id": 323, "customerId": 34, "date": "2026-06-15", "amount": 100.0, "note": ""}, {"id": 324, "customerId": 34, "date": "2026-07-15", "amount": 100.0, "note": ""}, {"id": 325, "customerId": 35, "date": "2025-10-15", "amount": 1000.0, "note": ""}, {"id": 326, "customerId": 35, "date": "2025-11-15", "amount": 1000.0, "note": ""}, {"id": 327, "customerId": 35, "date": "2025-12-15", "amount": 1000.0, "note": ""}, {"id": 328, "customerId": 35, "date": "2026-01-15", "amount": 1000.0, "note": ""}, {"id": 329, "customerId": 35, "date": "2026-02-15", "amount": 1000.0, "note": ""}, {"id": 330, "customerId": 35, "date": "2026-03-15", "amount": 1000.0, "note": ""}, {"id": 331, "customerId": 35, "date": "2026-04-15", "amount": 1000.0, "note": ""}, {"id": 332, "customerId": 35, "date": "2026-05-15", "amount": 1000.0, "note": ""}, {"id": 333, "customerId": 35, "date": "2026-06-15", "amount": 1000.0, "note": ""}, {"id": 334, "customerId": 35, "date": "2026-07-15", "amount": 1000.0, "note": ""}, {"id": 335, "customerId": 35, "date": "2026-08-15", "amount": 998.0, "note": ""}, {"id": 336, "customerId": 36, "date": "2025-10-15", "amount": 1000.0, "note": ""}, {"id": 337, "customerId": 36, "date": "2025-11-15", "amount": 1000.0, "note": ""}, {"id": 338, "customerId": 36, "date": "2025-12-15", "amount": 1000.0, "note": ""}, {"id": 339, "customerId": 36, "date": "2026-01-15", "amount": 1000.0, "note": ""}, {"id": 340, "customerId": 36, "date": "2026-02-15", "amount": 1000.0, "note": ""}, {"id": 341, "customerId": 36, "date": "2026-03-15", "amount": 1000.0, "note": ""}, {"id": 342, "customerId": 36, "date": "2026-04-15", "amount": 1000.0, "note": ""}, {"id": 343, "customerId": 36, "date": "2026-05-15", "amount": 1000.0, "note": ""}, {"id": 344, "customerId": 36, "date": "2026-06-15", "amount": 1000.0, "note": ""}, {"id": 345, "customerId": 36, "date": "2026-07-15", "amount": 1000.0, "note": ""}, {"id": 346, "customerId": 36, "date": "2026-08-15", "amount": 1004.0, "note": ""}, {"id": 347, "customerId": 37, "date": "2025-10-15", "amount": 700.0, "note": ""}, {"id": 348, "customerId": 37, "date": "2025-11-15", "amount": 700.0, "note": ""}, {"id": 349, "customerId": 37, "date": "2025-12-15", "amount": 700.0, "note": ""}, {"id": 350, "customerId": 37, "date": "2026-01-15", "amount": 700.0, "note": ""}, {"id": 351, "customerId": 37, "date": "2026-02-15", "amount": 700.0, "note": ""}, {"id": 352, "customerId": 37, "date": "2026-03-15", "amount": 700.0, "note": ""}, {"id": 353, "customerId": 37, "date": "2026-04-15", "amount": 700.0, "note": ""}, {"id": 354, "customerId": 37, "date": "2026-05-15", "amount": 700.0, "note": ""}, {"id": 355, "customerId": 37, "date": "2026-06-15", "amount": 700.0, "note": ""}, {"id": 356, "customerId": 37, "date": "2026-07-15", "amount": 700.0, "note": ""}, {"id": 357, "customerId": 37, "date": "2026-08-15", "amount": 700.0, "note": ""}, {"id": 358, "customerId": 37, "date": "2026-09-15", "amount": 700.0, "note": ""}, {"id": 359, "customerId": 38, "date": "2025-11-15", "amount": 210.0, "note": ""}, {"id": 360, "customerId": 38, "date": "2025-12-15", "amount": 210.0, "note": ""}, {"id": 361, "customerId": 38, "date": "2026-01-15", "amount": 210.0, "note": ""}, {"id": 362, "customerId": 38, "date": "2026-02-15", "amount": 210.0, "note": ""}, {"id": 363, "customerId": 38, "date": "2026-03-15", "amount": 210.0, "note": ""}, {"id": 364, "customerId": 38, "date": "2026-04-15", "amount": 210.0, "note": ""}, {"id": 365, "customerId": 38, "date": "2026-05-15", "amount": 210.0, "note": ""}, {"id": 366, "customerId": 38, "date": "2026-06-15", "amount": 210.0, "note": ""}, {"id": 367, "customerId": 38, "date": "2026-07-15", "amount": 210.0, "note": ""}, {"id": 368, "customerId": 38, "date": "2026-08-15", "amount": 210.0, "note": ""}, {"id": 369, "customerId": 39, "date": "2025-11-15", "amount": 50.0, "note": ""}, {"id": 370, "customerId": 39, "date": "2025-12-15", "amount": 50.0, "note": ""}, {"id": 371, "customerId": 39, "date": "2026-01-15", "amount": 50.0, "note": ""}, {"id": 372, "customerId": 39, "date": "2026-02-15", "amount": 50.0, "note": ""}, {"id": 373, "customerId": 39, "date": "2026-03-15", "amount": 50.0, "note": ""}, {"id": 374, "customerId": 39, "date": "2026-04-15", "amount": 50.0, "note": ""}, {"id": 375, "customerId": 40, "date": "2025-10-15", "amount": 335.0, "note": ""}, {"id": 376, "customerId": 40, "date": "2025-11-15", "amount": 335.0, "note": ""}, {"id": 377, "customerId": 40, "date": "2025-12-15", "amount": 335.0, "note": ""}, {"id": 378, "customerId": 40, "date": "2026-01-15", "amount": 335.0, "note": ""}, {"id": 379, "customerId": 40, "date": "2026-02-15", "amount": 335.0, "note": ""}, {"id": 380, "customerId": 40, "date": "2026-03-15", "amount": 335.0, "note": ""}, {"id": 381, "customerId": 40, "date": "2026-04-15", "amount": 335.0, "note": ""}, {"id": 382, "customerId": 40, "date": "2026-05-15", "amount": 335.0, "note": ""}, {"id": 383, "customerId": 40, "date": "2026-06-15", "amount": 335.0, "note": ""}, {"id": 384, "customerId": 40, "date": "2026-07-15", "amount": 330.0, "note": ""}, {"id": 385, "customerId": 41, "date": "2025-10-15", "amount": 50.0, "note": ""}, {"id": 386, "customerId": 41, "date": "2025-11-15", "amount": 50.0, "note": ""}, {"id": 387, "customerId": 41, "date": "2025-12-15", "amount": 50.0, "note": ""}, {"id": 388, "customerId": 41, "date": "2026-01-15", "amount": 50.0, "note": ""}, {"id": 389, "customerId": 41, "date": "2026-02-15", "amount": 50.0, "note": ""}, {"id": 390, "customerId": 41, "date": "2026-03-15", "amount": 50.0, "note": ""}, {"id": 391, "customerId": 42, "date": "2025-12-15", "amount": 585.0, "note": ""}, {"id": 392, "customerId": 42, "date": "2026-01-15", "amount": 585.0, "note": ""}, {"id": 393, "customerId": 42, "date": "2026-02-15", "amount": 585.0, "note": ""}, {"id": 394, "customerId": 42, "date": "2026-03-15", "amount": 585.0, "note": ""}, {"id": 395, "customerId": 42, "date": "2026-04-15", "amount": 585.0, "note": ""}, {"id": 396, "customerId": 42, "date": "2026-05-15", "amount": 585.0, "note": ""}, {"id": 397, "customerId": 42, "date": "2026-06-15", "amount": 585.0, "note": ""}, {"id": 398, "customerId": 42, "date": "2026-07-15", "amount": 585.0, "note": ""}, {"id": 399, "customerId": 42, "date": "2026-08-15", "amount": 585.0, "note": ""}, {"id": 400, "customerId": 42, "date": "2026-09-15", "amount": 585.0, "note": ""}, {"id": 401, "customerId": 43, "date": "2025-12-15", "amount": 120.0, "note": ""}, {"id": 402, "customerId": 43, "date": "2026-01-15", "amount": 120.0, "note": ""}, {"id": 403, "customerId": 43, "date": "2026-02-15", "amount": 120.0, "note": ""}, {"id": 404, "customerId": 43, "date": "2026-03-15", "amount": 120.0, "note": ""}, {"id": 405, "customerId": 43, "date": "2026-04-15", "amount": 120.0, "note": ""}, {"id": 406, "customerId": 43, "date": "2026-05-15", "amount": 120.0, "note": ""}, {"id": 407, "customerId": 43, "date": "2026-06-15", "amount": 120.0, "note": ""}, {"id": 408, "customerId": 43, "date": "2026-07-15", "amount": 120.0, "note": ""}, {"id": 409, "customerId": 43, "date": "2026-08-15", "amount": 120.0, "note": ""}, {"id": 410, "customerId": 43, "date": "2026-09-15", "amount": 120.0, "note": ""}, {"id": 411, "customerId": 43, "date": "2026-10-15", "amount": 120.0, "note": ""}, {"id": 412, "customerId": 43, "date": "2026-11-15", "amount": 120.0, "note": ""}, {"id": 413, "customerId": 44, "date": "2025-12-15", "amount": 150.0, "note": ""}, {"id": 414, "customerId": 44, "date": "2026-01-15", "amount": 150.0, "note": ""}, {"id": 415, "customerId": 44, "date": "2026-02-15", "amount": 150.0, "note": ""}, {"id": 416, "customerId": 44, "date": "2026-03-15", "amount": 150.0, "note": ""}, {"id": 417, "customerId": 44, "date": "2026-04-15", "amount": 150.0, "note": ""}, {"id": 418, "customerId": 44, "date": "2026-05-15", "amount": 150.0, "note": ""}, {"id": 419, "customerId": 44, "date": "2026-06-15", "amount": 150.0, "note": ""}, {"id": 420, "customerId": 51, "date": "2025-11-15", "amount": 100.0, "note": ""}, {"id": 421, "customerId": 51, "date": "2025-12-15", "amount": 100.0, "note": ""}, {"id": 422, "customerId": 51, "date": "2026-01-15", "amount": 100.0, "note": ""}, {"id": 423, "customerId": 51, "date": "2026-02-15", "amount": 100.0, "note": ""}, {"id": 424, "customerId": 51, "date": "2026-03-15", "amount": 100.0, "note": ""}, {"id": 425, "customerId": 51, "date": "2026-04-15", "amount": 100.0, "note": ""}, {"id": 426, "customerId": 51, "date": "2026-05-15", "amount": 97.5, "note": ""}, {"id": 427, "customerId": 55, "date": "2025-11-15", "amount": 2000.0, "note": ""}, {"id": 428, "customerId": 55, "date": "2025-12-15", "amount": 2000.0, "note": ""}, {"id": 429, "customerId": 55, "date": "2026-01-15", "amount": 2000.0, "note": ""}, {"id": 430, "customerId": 55, "date": "2026-02-15", "amount": 2000.0, "note": ""}, {"id": 431, "customerId": 55, "date": "2026-03-15", "amount": 2000.0, "note": ""}, {"id": 432, "customerId": 55, "date": "2026-04-15", "amount": 2000.0, "note": ""}, {"id": 433, "customerId": 55, "date": "2026-05-15", "amount": 2000.0, "note": ""}, {"id": 434, "customerId": 55, "date": "2026-06-15", "amount": 2000.0, "note": ""}, {"id": 435, "customerId": 55, "date": "2026-07-15", "amount": 2000.0, "note": ""}, {"id": 436, "customerId": 55, "date": "2026-08-15", "amount": 2000.0, "note": ""}, {"id": 437, "customerId": 55, "date": "2026-09-15", "amount": 2000.0, "note": ""}, {"id": 438, "customerId": 55, "date": "2026-10-15", "amount": 2000.0, "note": ""}, {"id": 439, "customerId": 55, "date": "2026-11-15", "amount": 2000.0, "note": ""}, {"id": 440, "customerId": 64, "date": "2026-01-15", "amount": 100.0, "note": ""}, {"id": 441, "customerId": 64, "date": "2026-02-15", "amount": 100.0, "note": ""}, {"id": 442, "customerId": 64, "date": "2026-03-15", "amount": 100.0, "note": ""}, {"id": 443, "customerId": 64, "date": "2026-04-15", "amount": 100.0, "note": ""}, {"id": 444, "customerId": 64, "date": "2026-05-15", "amount": 100.0, "note": ""}, {"id": 445, "customerId": 64, "date": "2026-06-15", "amount": 100.0, "note": ""}, {"id": 446, "customerId": 64, "date": "2026-07-15", "amount": 100.0, "note": ""}, {"id": 447, "customerId": 64, "date": "2026-08-15", "amount": 100.0, "note": ""}, {"id": 448, "customerId": 64, "date": "2026-09-15", "amount": 100.0, "note": ""}, {"id": 449, "customerId": 64, "date": "2026-10-15", "amount": 100.0, "note": ""}, {"id": 450, "customerId": 64, "date": "2026-11-15", "amount": 100.0, "note": ""}, {"id": 451, "customerId": 69, "date": "2025-11-15", "amount": 235.0, "note": ""}, {"id": 452, "customerId": 69, "date": "2025-12-15", "amount": 235.0, "note": ""}, {"id": 453, "customerId": 69, "date": "2026-01-15", "amount": 235.0, "note": ""}, {"id": 454, "customerId": 69, "date": "2026-02-15", "amount": 235.0, "note": ""}, {"id": 455, "customerId": 69, "date": "2026-03-15", "amount": 235.0, "note": ""}, {"id": 456, "customerId": 69, "date": "2026-04-15", "amount": 235.0, "note": ""}, {"id": 457, "customerId": 69, "date": "2026-05-15", "amount": 235.0, "note": ""}, {"id": 458, "customerId": 69, "date": "2026-06-15", "amount": 235.0, "note": ""}, {"id": 459, "customerId": 69, "date": "2026-07-15", "amount": 235.0, "note": ""}, {"id": 460, "customerId": 69, "date": "2026-08-15", "amount": 235.0, "note": ""}, {"id": 461, "customerId": 69, "date": "2026-09-15", "amount": 235.0, "note": ""}, {"id": 462, "customerId": 69, "date": "2026-10-15", "amount": 235.0, "note": ""}];
+
+let state = loadState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch(e) {}
+  return {
+    capital: SEED_CAPITAL,
+    customers: JSON.parse(JSON.stringify(SEED_CUSTOMERS)),
+    payments: JSON.parse(JSON.stringify(SEED_PAYMENTS))
+  };
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  refreshAll();
+}
+
+function fmt(n) {
+  return Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec-' + tab).classList.add('active');
+  document.querySelectorAll('.tab-btn, .mob-btn').forEach(b => b.classList.remove('active'));
+  const idxMap = { dash: 0, search: 1, customers: 2, payments: 3, backup: 4 };
+  const i = idxMap[tab];
+  document.querySelectorAll('.tab-btn')[i].classList.add('active');
+  document.querySelectorAll('.mob-btn')[i].classList.add('active');
+}
+
+function getCustStats(c) {
+  const fin = Math.max(0, c.buy - c.down);
+  const profit = fin * c.pct;
+  const total = fin + profit;
+  const monthly = c.months > 0 ? total / c.months : 0;
+  const custPayments = state.payments.filter(p => p.customerId === c.id);
+  const collected = custPayments.reduce((sum, p) => sum + p.amount, 0);
+  const remaining = Math.max(0, total - collected);
+  const paidCount = custPayments.length;
+  const remCount = Math.max(0, c.months - paidCount);
+  const recoveredCap = total > 0 ? (collected * (fin / total)) : 0;
+  const realizedProfit = total > 0 ? (collected * (profit / total)) : 0;
+  let status = 'active';
+  if (remaining <= 0.01 && total > 0) status = 'paid';
+  else if (collected === 0) status = 'none';
+  return { fin, profit, total, monthly, collected, remaining, paidCount, remCount, recoveredCap, realizedProfit, status, custPayments };
+}
+
+function populateDatalist() {
+  const names = [...new Set(state.customers.map(c => c.name.trim()))].sort();
+  document.getElementById('customer-names-list').innerHTML = names.map(n => `<option value="${n}">`).join('');
+}
+
+function refreshAll() {
+  populateDatalist();
+  renderDashboard();
+  renderCustomers();
+  renderPayments();
+  renderSearchCard();
+}
+
+function renderDashboard() {
+  let totBuy = 0, totDown = 0, totFin = 0, totProfit = 0, totContracts = 0, totCollected = 0;
+  let totRecoveredCap = 0, totRealizedProfit = 0;
+  let countPaid = 0, countActive = 0, countNone = 0;
+
+  state.customers.forEach(c => {
+    const st = getCustStats(c);
+    totBuy += c.buy;
+    totDown += c.down;
+    totFin += st.fin;
+    totProfit += st.profit;
+    totContracts += st.total;
+    totCollected += st.collected;
+    totRecoveredCap += st.recoveredCap;
+    totRealizedProfit += st.realizedProfit;
+    if (st.status === 'paid') countPaid++;
+    else if (st.status === 'active') countActive++;
+    else countNone++;
+  });
+
+  const totRem = Math.max(0, totContracts - totCollected);
+  const avgPct = totFin > 0 ? (totProfit / totFin * 100) : 0;
+  const colRate = totContracts > 0 ? (totCollected / totContracts * 100) : 0;
+
+  document.getElementById('kpi-capital').textContent = fmt(state.capital) + ' ج.م';
+  document.getElementById('kpi-buy').textContent = fmt(totBuy) + ' ج.م';
+  document.getElementById('kpi-fin-sub').textContent = `الممول: ${fmt(totFin)} | المقدم: ${fmt(totDown)}`;
+  document.getElementById('kpi-recovered-cap').textContent = fmt(totRecoveredCap) + ' ج.م';
+  document.getElementById('kpi-recovered-sub').textContent = `نسبة استرداد الممول: ${totFin > 0 ? (totRecoveredCap/totFin*100).toFixed(1) : 0}%`;
+  document.getElementById('kpi-realized-profit').textContent = fmt(totRealizedProfit) + ' ج.م';
+  document.getElementById('kpi-profit-sub').textContent = `الأرباح المتوقعة الكلية: ${fmt(totProfit)} ج.م`;
+  document.getElementById('kpi-contracts').textContent = fmt(totContracts) + ' ج.م';
+  document.getElementById('kpi-avg-pct').textContent = `متوسط نسبة الربح: ${avgPct.toFixed(1)}%`;
+  document.getElementById('kpi-collected').textContent = fmt(totCollected) + ' ج.م';
+  document.getElementById('kpi-pay-count').textContent = state.payments.length + ' دفعة مسجلة';
+  document.getElementById('kpi-remaining').textContent = fmt(totRem) + ' ج.م';
+  document.getElementById('kpi-col-rate').textContent = `نسبة التحصيل: ${colRate.toFixed(1)}%`;
+  document.getElementById('kpi-cash-in').textContent = fmt(totDown + totCollected) + ' ج.م';
+  document.getElementById('kpi-count').textContent = state.customers.length + ' عقد / عميل';
+
+  const byMonth = {};
+  state.payments.forEach(p => {
+    if (p.date && p.date.length >= 7) {
+      const m = p.date.slice(0, 7);
+      byMonth[m] = (byMonth[m] || 0) + p.amount;
+    }
+  });
+  const months = Object.keys(byMonth).sort();
+  const maxVal = Math.max(1, ...Object.values(byMonth));
+  const chartEl = document.getElementById('monthly-chart');
+  chartEl.innerHTML = months.length ? months.map(m => {
+    const val = byMonth[m];
+    const h = Math.max(4, Math.round((val / maxVal) * 125));
+    return `<div class="bar-col">
+      <div class="bar-val">${fmt(val)}</div>
+      <div class="bar-fill" style="height:${h}px" title="${m}: ${fmt(val)} ج.م"></div>
+      <div class="bar-lbl">${m.slice(2)}</div>
+    </div>`;
+  }).join('') : '<p style="color:var(--text-muted)">لا توجد دفعات مسجلة بعد</p>';
+
+  const totalCust = Math.max(1, state.customers.length);
+  document.getElementById('status-breakdown').innerHTML = `
+    <div class="status-item">
+      <div class="status-head"><span>🟢 خالص بالكامل</span><strong>${countPaid} (${(countPaid/totalCust*100).toFixed(1)}%)</strong></div>
+      <div class="progress-bg"><div class="progress-fill" style="width:${countPaid/totalCust*100}%; background:var(--accent-emerald)"></div></div>
+    </div>
+    <div class="status-item">
+      <div class="status-head"><span>🟡 جاري السداد</span><strong>${countActive} (${(countActive/totalCust*100).toFixed(1)}%)</strong></div>
+      <div class="progress-bg"><div class="progress-fill" style="width:${countActive/totalCust*100}%; background:var(--accent-amber)"></div></div>
+    </div>
+    <div class="status-item">
+      <div class="status-head"><span>🔴 لم يسدد بعد</span><strong>${countNone} (${(countNone/totalCust*100).toFixed(1)}%)</strong></div>
+      <div class="progress-bg"><div class="progress-fill" style="width:${countNone/totalCust*100}%; background:var(--accent-rose)"></div></div>
+    </div>
+  `;
+}
+
+function onSearchNameInput() {
+  document.getElementById('sc-code').value = '';
+  renderSearchCard();
+}
+
+function clearSearchCard() {
+  document.getElementById('sc-code').value = '';
+  document.getElementById('sc-name').value = '';
+  renderSearchCard();
+}
+
+function viewCustomerCard(id) {
+  document.getElementById('sc-code').value = id;
+  document.getElementById('sc-name').value = '';
+  switchTab('search');
+  renderSearchCard();
+}
+
+function renderSearchCard() {
+  const codeVal = document.getElementById('sc-code').value.trim();
+  const nameVal = document.getElementById('sc-name').value.trim().toLowerCase();
+  const emptyEl = document.getElementById('sc-empty');
+  const resEl = document.getElementById('sc-result');
+
+  if (!codeVal && !nameVal) {
+    emptyEl.style.display = 'block';
+    resEl.style.display = 'none';
+    return;
+  }
+
+  let matched = [];
+  if (codeVal) {
+    const cid = parseInt(codeVal);
+    matched = state.customers.filter(c => c.id === cid);
+  } else {
+    matched = state.customers.filter(c => c.name.toLowerCase().includes(nameVal));
+  }
+
+  if (!matched.length) {
+    emptyEl.style.display = 'block';
+    emptyEl.innerHTML = 'لم يتم العثور على أي عميل أو عقد مطابق لبحثك.';
+    resEl.style.display = 'none';
+    return;
+  }
+
+  emptyEl.style.display = 'none';
+  resEl.style.display = 'block';
+
+  let sBuy = 0, sTotal = 0, sPaid = 0, sRem = 0, sPaidCnt = 0, sRemCnt = 0;
+  let allPays = [];
+  const cMap = {};
+
+  document.getElementById('sc-contracts-body').innerHTML = matched.map(c => {
+    cMap[c.id] = c;
+    const st = getCustStats(c);
+    sBuy += c.buy;
+    sTotal += st.total;
+    sPaid += st.collected;
+    sRem += st.remaining;
+    sPaidCnt += st.paidCount;
+    sRemCnt += st.remCount;
+    st.custPayments.forEach(p => allPays.push({ ...p, item: c.item }));
+    const badge = st.status === 'paid' ? '<span class="badge badge-paid">خالص</span>' :
+                  st.status === 'active' ? '<span class="badge badge-active">جاري</span>' :
+                  '<span class="badge badge-none">لم يسدد</span>';
+    return `<tr>
+      <td class="num">${c.id}</td>
+      <td class="text-right"><strong>${c.name}</strong></td>
+      <td class="text-right">${c.item || '-'}</td>
+      <td class="num">${fmt(c.buy)}</td>
+      <td class="num">${fmt(c.down)}</td>
+      <td class="num"><strong>${fmt(st.total)}</strong></td>
+      <td class="num">${c.months}</td>
+      <td class="num" style="color:var(--accent-amber)">${fmt(st.monthly)}</td>
+      <td class="num">${st.paidCount}</td>
+      <td class="num">${st.remCount}</td>
+      <td class="num" style="color:var(--accent-emerald)">${fmt(st.collected)}</td>
+      <td class="num" style="color:var(--accent-rose)">${fmt(st.remaining)}</td>
+      <td>${badge}</td>
+      <td><button class="btn btn-emerald btn-sm" onclick="quickPay(${c.id})">💵 دفع</button></td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('sc-kpi-contracts').textContent = matched.length;
+  document.getElementById('sc-kpi-buy').textContent = fmt(sBuy) + ' ج.م';
+  document.getElementById('sc-kpi-total').textContent = fmt(sTotal) + ' ج.م';
+  document.getElementById('sc-kpi-paid').textContent = fmt(sPaid) + ' ج.م';
+  document.getElementById('sc-kpi-rem').textContent = fmt(sRem) + ' ج.م';
+  document.getElementById('sc-kpi-counts').textContent = `${sPaidCnt} / ${sRemCnt}`;
+
+  allPays.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+  document.getElementById('sc-payments-body').innerHTML = allPays.length ? allPays.map((p, idx) => `<tr>
+    <td class="num">${idx + 1}</td>
+    <td class="num">${p.id}</td>
+    <td class="num">${p.customerId}</td>
+    <td class="text-right">${p.item || '-'}</td>
+    <td class="num">${p.date || '-'}</td>
+    <td class="num" style="color:var(--accent-emerald)"><strong>${fmt(p.amount)} ج.م</strong></td>
+    <td class="text-right" style="color:var(--text-muted)">${p.note || '-'}</td>
+  </tr>`).join('') : '<tr><td colspan="7" style="padding:18px;color:var(--text-muted)">لا توجد دفعات مسددة لهذا العميل بعد</td></tr>';
+}
+
+function renderCustomers() {
+  const q = document.getElementById('cust-search').value.trim().toLowerCase();
+  const f = document.getElementById('cust-filter').value;
+  const tbody = document.getElementById('cust-tbody');
+
+  const rows = state.customers.filter(c => {
+    const matchQ = !q || c.name.toLowerCase().includes(q) || (c.item && c.item.toLowerCase().includes(q)) || String(c.id).includes(q);
+    if (!matchQ) return false;
+    if (f === 'all') return true;
+    return getCustStats(c).status === f;
+  });
+
+  tbody.innerHTML = rows.map(c => {
+    const st = getCustStats(c);
+    const badge = st.status === 'paid' ? '<span class="badge badge-paid">خالص</span>' :
+                  st.status === 'active' ? '<span class="badge badge-active">جاري</span>' :
+                  '<span class="badge badge-none">لم يسدد</span>';
+    return `<tr>
+      <td class="num">${c.id}</td>
+      <td class="text-right"><a href="javascript:void(0)" onclick="viewCustomerCard(${c.id})" style="color:#fff;text-decoration:none;"><strong>${c.name}</strong></a></td>
+      <td class="text-right" style="color:var(--text-muted)">${c.item || '-'}</td>
+      <td class="num">${fmt(c.buy)}</td>
+      <td class="num">${fmt(c.down)}</td>
+      <td class="num">${fmt(st.fin)}</td>
+      <td class="num">${(c.pct*100).toFixed(0)}%</td>
+      <td class="num" style="color:var(--accent-emerald)">${fmt(st.profit)}</td>
+      <td class="num"><strong>${fmt(st.total)}</strong></td>
+      <td class="num">${c.months}</td>
+      <td class="num" style="color:var(--accent-amber)">${fmt(st.monthly)}</td>
+      <td class="num">${st.paidCount}</td>
+      <td class="num">${st.remCount}</td>
+      <td class="num" style="color:var(--accent-emerald)">${fmt(st.collected)}</td>
+      <td class="num" style="color:var(--accent-rose)">${fmt(st.remaining)}</td>
+      <td>${badge}</td>
+      <td>
+        <button class="btn btn-primary btn-sm" onclick="viewCustomerCard(${c.id})" title="البطاقة">🔎</button>
+        <button class="btn btn-emerald btn-sm" onclick="quickPay(${c.id})" title="دفع">💵</button>
+        <button class="btn btn-secondary btn-sm" onclick="editCustomer(${c.id})" title="تعديل">✏️</button>
+        <button class="btn btn-rose btn-sm" onclick="deleteCustomer(${c.id})" title="حذف">🗑️</button>
+      </td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="17" style="padding:24px;color:var(--text-muted)">لا توجد نتائج مطابقة</td></tr>';
+}
+
+function renderPayments() {
+  const q = document.getElementById('pay-search').value.trim().toLowerCase();
+  const tbody = document.getElementById('pay-tbody');
+  const custMap = {};
+  state.customers.forEach(c => custMap[c.id] = c);
+
+  const rows = [...state.payments].reverse().filter(p => {
+    const c = custMap[p.customerId];
+    const cname = c ? c.name.toLowerCase() : '';
+    return !q || cname.includes(q) || String(p.customerId).includes(q) || (p.date && p.date.includes(q)) || (p.note && p.note.toLowerCase().includes(q));
+  });
+
+  tbody.innerHTML = rows.slice(0, 300).map(p => {
+    const c = custMap[p.customerId];
+    return `<tr>
+      <td class="num">${p.id}</td>
+      <td class="num">${p.customerId}</td>
+      <td class="text-right"><strong>${c ? c.name : 'عميل محذوف'}</strong></td>
+      <td class="text-right" style="color:var(--text-muted)">${c ? (c.item || '-') : '-'}</td>
+      <td class="num">${p.date || '-'}</td>
+      <td class="num" style="color:var(--accent-emerald)"><strong>${fmt(p.amount)} ج.م</strong></td>
+      <td class="text-right" style="color:var(--text-muted)">${p.note || '-'}</td>
+      <td><button class="btn btn-rose btn-sm" onclick="deletePayment(${p.id})">حذف</button></td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="8" style="padding:24px;color:var(--text-muted)">لا توجد دفعات مسجلة</td></tr>';
+}
+
+function editCapital() {
+  const val = prompt('أدخل قيمة رأس المال الأساسي الجديد (ج.م):', state.capital);
+  if (val !== null && !isNaN(parseFloat(val))) {
+    state.capital = parseFloat(val);
+    saveState();
+    showToast('تم تحديث رأس المال');
+  }
+}
+
+function openCustomerModal() {
+  document.getElementById('cust-modal-title').textContent = '➕ إضافة عميل جديد';
+  document.getElementById('c-id').value = '';
+  document.getElementById('c-name').value = '';
+  document.getElementById('c-item').value = '';
+  document.getElementById('c-buy').value = '';
+  document.getElementById('c-down').value = 0;
+  document.getElementById('c-pct').value = 50;
+  document.getElementById('c-months').value = 10;
+  document.getElementById('c-date').value = new Date().toISOString().slice(0,10);
+  updatePreview();
+  document.getElementById('cust-modal').classList.add('open');
+}
+
+function editCustomer(id) {
+  const c = state.customers.find(x => x.id === id);
+  if (!c) return;
+  document.getElementById('cust-modal-title').textContent = '✏️ تعديل بيانات العميل #' + c.id;
+  document.getElementById('c-id').value = c.id;
+  document.getElementById('c-name').value = c.name;
+  document.getElementById('c-item').value = c.item || '';
+  document.getElementById('c-buy').value = c.buy;
+  document.getElementById('c-down').value = c.down;
+  document.getElementById('c-pct').value = Math.round(c.pct * 100);
+  document.getElementById('c-months').value = c.months;
+  document.getElementById('c-date').value = c.firstDate || '';
+  updatePreview();
+  document.getElementById('cust-modal').classList.add('open');
+}
+
+function updatePreview() {
+  const buy = parseFloat(document.getElementById('c-buy').value) || 0;
+  const down = parseFloat(document.getElementById('c-down').value) || 0;
+  const pct = (parseFloat(document.getElementById('c-pct').value) || 0) / 100;
+  const months = parseInt(document.getElementById('c-months').value) || 1;
+  const fin = Math.max(0, buy - down);
+  const prof = fin * pct;
+  const tot = fin + prof;
+  const inst = months > 0 ? tot / months : 0;
+  document.getElementById('pv-fin').textContent = fmt(fin) + ' ج.م';
+  document.getElementById('pv-prof').textContent = fmt(prof) + ' ج.م';
+  document.getElementById('pv-tot').textContent = fmt(tot) + ' ج.م';
+  document.getElementById('pv-inst').textContent = fmt(inst) + ' ج.م';
+}
+
+function saveCustomer() {
+  const idVal = document.getElementById('c-id').value;
+  const name = document.getElementById('c-name').value.trim();
+  const item = document.getElementById('c-item').value.trim();
+  const buy = parseFloat(document.getElementById('c-buy').value) || 0;
+  const down = parseFloat(document.getElementById('c-down').value) || 0;
+  const pct = (parseFloat(document.getElementById('c-pct').value) || 0) / 100;
+  const months = parseInt(document.getElementById('c-months').value) || 10;
+  const firstDate = document.getElementById('c-date').value;
+  if (!name || buy <= 0) { alert('يرجى إدخال اسم العميل وقيمة المشتريات'); return; }
+
+  if (idVal) {
+    const c = state.customers.find(x => x.id === parseInt(idVal));
+    if (c) Object.assign(c, { name, item, buy, down, pct, months, firstDate });
+    showToast('تم تحديث بيانات العميل');
+  } else {
+    const nextId = state.customers.length ? Math.max(...state.customers.map(x => x.id)) + 1 : 1;
+    state.customers.push({ id: nextId, name, item, buy, down, pct, months, firstDate });
+    showToast('تمت إضافة العميل الجديد وفهرسته تلقائياً');
+  }
+  closeModal('cust-modal');
+  saveState();
+}
+
+function deleteCustomer(id) {
+  if (!confirm('هل أنت متأكد من حذف هذا العميل؟')) return;
+  state.customers = state.customers.filter(c => c.id !== id);
+  saveState();
+  showToast('تم حذف العميل');
+}
+
+function openPaymentModal(preselectId) {
+  const sel = document.getElementById('p-cust');
+  sel.innerHTML = state.customers.map(c => `<option value="${c.id}">${c.id} - ${c.name} (${c.item || ''})</option>`).join('');
+  if (preselectId) sel.value = preselectId;
+  document.getElementById('p-date').value = new Date().toISOString().slice(0,10);
+  const c = state.customers.find(x => x.id === parseInt(sel.value));
+  document.getElementById('p-amount').value = c ? Math.round(getCustStats(c).monthly) : '';
+  document.getElementById('p-note').value = '';
+  document.getElementById('pay-modal').classList.add('open');
+}
+
+function quickPay(id) { openPaymentModal(id); }
+
+function savePayment() {
+  const customerId = parseInt(document.getElementById('p-cust').value);
+  const date = document.getElementById('p-date').value;
+  const amount = parseFloat(document.getElementById('p-amount').value) || 0;
+  const note = document.getElementById('p-note').value.trim();
+  if (!customerId || amount <= 0) { alert('يرجى اختيار العميل وإدخال مبلغ صحيح'); return; }
+  const nextId = state.payments.length ? Math.max(...state.payments.map(x => x.id)) + 1 : 1;
+  state.payments.push({ id: nextId, customerId, date, amount, note });
+  closeModal('pay-modal');
+  saveState();
+  showToast('تم تسجيل الدفعة وتحديث الرصيد والداشبورد');
+}
+
+function deletePayment(id) {
+  if (!confirm('هل أنت متأكد من حذف هذه الدفعة؟')) return;
+  state.payments = state.payments.filter(p => p.id !== id);
+  saveState();
+  showToast('تم حذف الدفعة');
+}
+
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function escXml(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function exportExcel() {
+  const custMap = {};
+  state.customers.forEach(c => custMap[c.id] = c.name);
+  let totBuy = 0, totFin = 0, totProfit = 0, totContracts = 0, totCollected = 0;
+  let custRowsXml = '';
+  state.customers.forEach(c => {
+    const st = getCustStats(c);
+    totBuy += c.buy; totFin += st.fin; totProfit += st.profit; totContracts += st.total; totCollected += st.collected;
+    const statusAr = st.status === 'paid' ? 'خالص' : (st.status === 'active' ? 'جاري السداد' : 'لم يسدد بعد');
+    custRowsXml += `<Row>
+      <Cell><Data ss:Type="Number">${c.id}</Data></Cell>
+      <Cell><Data ss:Type="String">${escXml(c.name)}</Data></Cell>
+      <Cell><Data ss:Type="String">${escXml(c.item)}</Data></Cell>
+      <Cell><Data ss:Type="Number">${c.buy}</Data></Cell>
+      <Cell><Data ss:Type="Number">${c.down}</Data></Cell>
+      <Cell><Data ss:Type="Number">${st.fin}</Data></Cell>
+      <Cell><Data ss:Type="Number">${Math.round(c.pct*100)}</Data></Cell>
+      <Cell><Data ss:Type="Number">${st.profit.toFixed(2)}</Data></Cell>
+      <Cell><Data ss:Type="Number">${st.total.toFixed(2)}</Data></Cell>
+      <Cell><Data ss:Type="Number">${c.months}</Data></Cell>
+      <Cell><Data ss:Type="Number">${st.monthly.toFixed(2)}</Data></Cell>
+      <Cell><Data ss:Type="Number">${st.paidCount}</Data></Cell>
+      <Cell><Data ss:Type="Number">${st.remCount}</Data></Cell>
+      <Cell><Data ss:Type="Number">${st.collected.toFixed(2)}</Data></Cell>
+      <Cell><Data ss:Type="Number">${st.remaining.toFixed(2)}</Data></Cell>
+      <Cell><Data ss:Type="String">${statusAr}</Data></Cell>
+    </Row>`;
+  });
+  let payRowsXml = '';
+  state.payments.forEach(p => {
+    payRowsXml += `<Row>
+      <Cell><Data ss:Type="Number">${p.id}</Data></Cell>
+      <Cell><Data ss:Type="Number">${p.customerId}</Data></Cell>
+      <Cell><Data ss:Type="String">${escXml(custMap[p.customerId] || 'عميل محذوف')}</Data></Cell>
+      <Cell><Data ss:Type="String">${escXml(p.date)}</Data></Cell>
+      <Cell><Data ss:Type="Number">${p.amount}</Data></Cell>
+      <Cell><Data ss:Type="String">${escXml(p.note)}</Data></Cell>
+    </Row>`;
+  });
+  const today = new Date().toISOString().slice(0, 10);
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+ <Worksheet ss:Name="سجل العملاء" ss:RightToLeft="1"><Table>${custRowsXml}</Table></Worksheet>
+ <Worksheet ss:Name="سجل التحصيل" ss:RightToLeft="1"><Table>${payRowsXml}</Table></Worksheet>
+</Workbook>`;
+  const blob = new Blob([xml], { type: 'application/vnd.ms-excel;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `نظام_الأقساط_${today}.xls`;
+  a.click();
+  showToast('تم تصدير وحفظ ملف Excel بنجاح');
+}
+
+function exportCSV(type) {
+  const today = new Date().toISOString().slice(0, 10);
+  let csv = '﻿';
+  if (type === 'customers') {
+    csv += 'كود العميل,اسم العميل,الصنف,المشتريات,المقدم,الممول,نسبة الربح %,قيمة الربح,إجمالي الأقساط,عدد الشهور,القسط الشهري,دفعات مدفوعة,أقساط متبقية,إجمالي المحصل,المتبقي,الحالة\n';
+    state.customers.forEach(c => {
+      const st = getCustStats(c);
+      const statusAr = st.status === 'paid' ? 'خالص' : (st.status === 'active' ? 'جاري السداد' : 'لم يسدد بعد');
+      csv += [c.id, `"${(c.name||'').replace(/"/g,'""')}"`, `"${(c.item||'').replace(/"/g,'""')}"`, c.buy, c.down, st.fin, Math.round(c.pct*100), st.profit.toFixed(2), st.total.toFixed(2), c.months, st.monthly.toFixed(2), st.paidCount, st.remCount, st.collected.toFixed(2), st.remaining.toFixed(2), statusAr].join(',') + '\n';
+    });
+  } else {
+    const custMap = {};
+    state.customers.forEach(c => custMap[c.id] = c.name);
+    csv += 'رقم الحركة,كود العميل,اسم العميل,تاريخ الدفع,المبلغ المحصل,ملاحظات\n';
+    state.payments.forEach(p => {
+      csv += [p.id, p.customerId, `"${(custMap[p.customerId]||'').replace(/"/g,'""')}"`, p.date||'', p.amount, `"${(p.note||'').replace(/"/g,'""')}"`].join(',') + '\n';
+    });
+  }
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = type === 'customers' ? `العملاء_${today}.csv` : `التحصيل_${today}.csv`;
+  a.click();
+  showToast('تم تصدير ملف CSV بنجاح');
+}
+
+
+function importExcelFile(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const text = ev.target.result;
+      let importedCustomers = [];
+      let importedPayments = [];
+
+      if (text.trim().startsWith('<?xml') || text.includes('<Workbook') || text.includes('<Worksheet')) {
+        const parser = new DOMParser();
+        const xmlDoc = parser.parseFromString(text, 'text/xml');
+        const worksheets = Array.from(xmlDoc.getElementsByTagName('Worksheet'));
+
+        worksheets.forEach(ws => {
+          const wsName = (ws.getAttribute('ss:Name') || ws.getAttribute('Name') || '').trim();
+          const rows = Array.from(ws.getElementsByTagName('Row'));
+          if (!rows.length) return;
+
+          const getRowCells = (row) => Array.from(row.getElementsByTagName('Data')).map(d => (d.textContent || '').trim());
+
+          // Detect if worksheet is Customers or Payments by name or column count/header
+          const firstRow = getRowCells(rows[0]);
+          const isHeader = firstRow.some(v => isNaN(parseFloat(v)) && (v.includes('اسم') || v.includes('كود') || v.includes('رقم الحركة') || v.includes('تاريخ')));
+          const startIdx = isHeader ? 1 : 0;
+
+          if (wsName.includes('تحصيل') || (firstRow.length <= 7 && firstRow.length >= 4 && !wsName.includes('عملاء'))) {
+            for (let i = startIdx; i < rows.length; i++) {
+              const cols = getRowCells(rows[i]);
+              if (cols.length < 5) continue;
+              const id = parseInt(cols[0]) || 0;
+              const customerId = parseInt(cols[1]) || 0;
+              const date = cols[3] || '';
+              const amount = parseFloat(cols[4]) || 0;
+              const note = cols[5] || '';
+              if (customerId > 0 && amount > 0) {
+                importedPayments.push({ id, customerId, date, amount, note });
+              }
+            }
+          } else {
+            for (let i = startIdx; i < rows.length; i++) {
+              const cols = getRowCells(rows[i]);
+              if (cols.length < 4) continue;
+              const id = parseInt(cols[0]) || 0;
+              const name = cols[1] || '';
+              const item = cols[2] || '';
+              const buy = parseFloat(cols[3]) || 0;
+              const down = parseFloat(cols[4]) || 0;
+              const pctRaw = parseFloat(cols[6]);
+              const pct = isNaN(pctRaw) ? 0.5 : (pctRaw > 1 ? pctRaw / 100 : pctRaw);
+              const months = parseInt(cols[9]) || 10;
+              if (name && buy > 0) {
+                importedCustomers.push({ id, name, item, buy, down, pct, months, firstDate: '' });
+              }
+            }
+          }
+        });
+      } else {
+        // Parse CSV
+        const lines = text.replace(/^﻿/, '').split(/\r?\n/).filter(l => l.trim());
+        if (lines.length < 2) { alert('الملف فارغ أو غير صالح'); return; }
+        const header = lines[0];
+        const parseCSVLine = (line) => {
+          const res = [];
+          let cur = '', inQ = false;
+          for (let i = 0; i < line.length; i++) {
+            const ch = line[i];
+            if (ch === '"') {
+              if (inQ && line[i+1] === '"') { cur += '"'; i++; }
+              else inQ = !inQ;
+            } else if (ch === ',' && !inQ) {
+              res.push(cur.trim()); cur = '';
+            } else cur += ch;
+          }
+          res.push(cur.trim());
+          return res;
+        };
+
+        if (header.includes('رقم الحركة') || header.includes('تاريخ الدفع') || header.includes('المبلغ المحصل')) {
+          for (let i = 1; i < lines.length; i++) {
+            const cols = parseCSVLine(lines[i]);
+            if (cols.length < 5) continue;
+            const id = parseInt(cols[0]) || 0;
+            const customerId = parseInt(cols[1]) || 0;
+            const date = cols[3] || '';
+            const amount = parseFloat(cols[4]) || 0;
+            const note = cols[5] || '';
+            if (customerId > 0 && amount > 0) {
+              importedPayments.push({ id, customerId, date, amount, note });
+            }
+          }
+        } else {
+          for (let i = 1; i < lines.length; i++) {
+            const cols = parseCSVLine(lines[i]);
+            if (cols.length < 4) continue;
+            const id = parseInt(cols[0]) || 0;
+            const name = cols[1] || '';
+            const item = cols[2] || '';
+            const buy = parseFloat(cols[3]) || 0;
+            const down = parseFloat(cols[4]) || 0;
+            const pctRaw = parseFloat(cols[6]);
+            const pct = isNaN(pctRaw) ? 0.5 : (pctRaw > 1 ? pctRaw / 100 : pctRaw);
+            const months = parseInt(cols[9]) || 10;
+            if (name && buy > 0) {
+              importedCustomers.push({ id, name, item, buy, down, pct, months, firstDate: '' });
+            }
+          }
+        }
+      }
+
+      if (!importedCustomers.length && !importedPayments.length) {
+        alert('لم يتم العثور على بيانات عملاء أو دفعات صالحة داخل الملف.');
+        e.target.value = '';
+        return;
+      }
+
+      // Smart Merge: add new or update existing without duplicating
+      let addedCust = 0, updatedCust = 0, addedPay = 0;
+
+      if (importedCustomers.length) {
+        importedCustomers.forEach(ic => {
+          const existing = state.customers.find(c => c.id === ic.id && ic.id > 0);
+          if (existing) {
+            existing.name = ic.name;
+            existing.item = ic.item;
+            existing.buy = ic.buy;
+            existing.down = ic.down;
+            existing.pct = ic.pct;
+            existing.months = ic.months;
+            updatedCust++;
+          } else {
+            const nextId = ic.id > 0 && !state.customers.some(c => c.id === ic.id)
+              ? ic.id
+              : (state.customers.length ? Math.max(...state.customers.map(c => c.id)) + 1 : 1);
+            state.customers.push({ ...ic, id: nextId });
+            addedCust++;
+          }
+        });
+      }
+
+      if (importedPayments.length) {
+        importedPayments.forEach(ip => {
+          const exists = state.payments.some(p =>
+            (ip.id > 0 && p.id === ip.id) ||
+            (p.customerId === ip.customerId && p.date === ip.date && Math.abs(p.amount - ip.amount) < 0.01)
+          );
+          if (!exists) {
+            const nextId = ip.id > 0 && !state.payments.some(p => p.id === ip.id)
+              ? ip.id
+              : (state.payments.length ? Math.max(...state.payments.map(p => p.id)) + 1 : 1);
+            state.payments.push({ ...ip, id: nextId });
+            addedPay++;
+          }
+        });
+      }
+
+      saveState();
+      showToast(`تم الاستيراد: +${addedCust} عميل جديد، ${updatedCust} محدث، +${addedPay} دفعة جديدة`);
+      alert(`تم استيراد البيانات بنجاح:\n- عملاء جدد تمت إضافتهم: ${addedCust}\n- عملاء تم تحديث بياناتهم: ${updatedCust}\n- دفعات / أقساط جديدة تمت إضافتها: ${addedPay}`);
+    } catch (err) {
+      alert('حدث خطأ أثناء قراءة ملف Excel: ' + err.message);
+    } finally {
+      e.target.value = '';
+    }
+  };
+  reader.readAsText(file, 'utf-8');
+}
+
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'نسخة_احتياطية_نظام_الأقساط.json';
+  a.click();
+  showToast('تم تصدير النسخة الاحتياطية');
+}
+
+function importJSON(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const parsed = JSON.parse(ev.target.result);
+      if (parsed.customers && parsed.payments) {
+        state = parsed;
+        saveState();
+        showToast('تم استيراد البيانات بنجاح');
+      } else alert('ملف غير صالح');
+    } catch(err) { alert('خطأ في قراءة الملف'); }
+  };
+  reader.readAsText(file);
+}
+
+function resetToOriginal() {
+  if (!confirm('سيتم مسح التعديلات الحالية واستعادة بيانات ملف الإكسل الأصلي. هل أنت متأكد؟')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  state = loadState();
+  refreshAll();
+  showToast('تمت استعادة البيانات الأصلية');
+}
+
+refreshAll();
+</script>
+
+<script>
+// === تسجيل Service Worker وتفعيل وضع PWA ===
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(reg => {
+        if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+      })
+      .catch(err => console.warn('SW registration failed:', err));
+  });
+}
+
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  const btn = document.getElementById('pwa-install-btn');
+  if (btn) btn.style.display = 'inline-flex';
+});
+
+async function installPWA() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  if (outcome === 'accepted') {
+    const btn = document.getElementById('pwa-install-btn');
+    if (btn) btn.style.display = 'none';
+  }
+  deferredPrompt = null;
+}
+
+window.addEventListener('appinstalled', () => {
+  const btn = document.getElementById('pwa-install-btn');
+  if (btn) btn.style.display = 'none';
+  if (typeof showToast === 'function') showToast('تم تثبيت التطبيق على جهازك بنجاح');
+});
+</script>
+
+<script>
+// === نظام حماية ودخول الأدمن ===
+const ADMIN_PASS_KEY = 'aqsat_admin_pass_v1';
+const ADMIN_AUTH_KEY = 'aqsat_admin_auth_v1';
+const DEFAULT_ADMIN_PASS = '1234';
+
+function getAdminPassword() {
+  return localStorage.getItem(ADMIN_PASS_KEY) || DEFAULT_ADMIN_PASS;
+}
+
+function isAdminAuthenticated() {
+  return sessionStorage.getItem(ADMIN_AUTH_KEY) === '1' || localStorage.getItem(ADMIN_AUTH_KEY) === '1';
+}
+
+function updateLockScreen() {
+  const lock = document.getElementById('admin-lock-screen');
+  if (!lock) return;
+  if (isAdminAuthenticated()) {
+    lock.classList.add('hidden');
+  } else {
+    lock.classList.remove('hidden');
+    setTimeout(() => {
+      const inp = document.getElementById('admin-pass-input');
+      if (inp) inp.focus();
+    }, 100);
+  }
+}
+
+function togglePassVisibility() {
+  const inp = document.getElementById('admin-pass-input');
+  if (!inp) return;
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+
+function handleAdminLogin(e) {
+  e.preventDefault();
+  const inp = document.getElementById('admin-pass-input');
+  const err = document.getElementById('login-error');
+  const rem = document.getElementById('admin-remember').checked;
+  const entered = inp.value;
+
+  if (entered === getAdminPassword()) {
+    err.style.display = 'none';
+    sessionStorage.setItem(ADMIN_AUTH_KEY, '1');
+    if (rem) localStorage.setItem(ADMIN_AUTH_KEY, '1');
+    else localStorage.removeItem(ADMIN_AUTH_KEY);
+    inp.value = '';
+    updateLockScreen();
+    if (typeof showToast === 'function') showToast('تم تسجيل الدخول بنجاح');
+  } else {
+    err.style.display = 'block';
+    inp.select();
+  }
+}
+
+function adminLogout() {
+  sessionStorage.removeItem(ADMIN_AUTH_KEY);
+  localStorage.removeItem(ADMIN_AUTH_KEY);
+  updateLockScreen();
+  if (typeof showToast === 'function') showToast('تم قفل النظام');
+}
+
+function changeAdminPassword() {
+  const oldP = document.getElementById('old-admin-pass').value;
+  const newP = document.getElementById('new-admin-pass').value;
+  const confP = document.getElementById('confirm-admin-pass').value;
+
+  if (oldP !== getAdminPassword()) {
+    alert('كلمة المرور الحالية غير صحيحة');
+    return;
+  }
+  if (!newP || newP.length < 4) {
+    alert('كلمة المرور الجديدة يجب أن تكون 4 أحرف أو أرقام على الأقل');
+    return;
+  }
+  if (newP !== confP) {
+    alert('كلمة المرور الجديدة وتأكيدها غير متطابقين');
+    return;
+  }
+  localStorage.setItem(ADMIN_PASS_KEY, newP);
+  document.getElementById('old-admin-pass').value = '';
+  document.getElementById('new-admin-pass').value = '';
+  document.getElementById('confirm-admin-pass').value = '';
+  if (typeof showToast === 'function') showToast('تم تحديث كلمة مرور الأدمن بنجاح');
+}
+
+// فحص حالة الدخول عند تحميل الصفحة
+document.addEventListener('DOMContentLoaded', updateLockScreen);
+updateLockScreen();
+</script>
+</body>
+</html>
